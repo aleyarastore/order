@@ -41,7 +41,7 @@ img{max-width:100%;display:block}
 .gingham{height:16px;background:
   repeating-linear-gradient(90deg,rgba(246,165,184,.55) 0 18px,rgba(255,255,255,.55) 18px 36px),
   repeating-linear-gradient(0deg,rgba(246,165,184,.55) 0 18px,rgba(255,255,255,.55) 18px 36px),#fbd3dc}
-.hero-body{background:var(--paper);padding:0 18px 18px;text-align:center}
+.hero-body{background:var(--paper);padding:0 18px 14px;text-align:center}
 .logo-polaroid{width:104px;height:104px;object-fit:cover;border-radius:18px;border:4px solid #fff;
   box-shadow:0 10px 22px rgba(122,74,52,.25);margin:-46px auto 8px;position:relative;transform:rotate(-2deg);background:#000}
 .store-name{font-family:"Fredoka","Nunito",sans-serif;font-weight:700;font-size:34px;line-height:1.05;margin:2px 0 4px;color:var(--grass-deep)}
@@ -53,6 +53,16 @@ img{max-width:100%;display:block}
 .open-badge.closed .dot{background:var(--apple)}
 .wording{margin:14px auto 4px;max-width:520px;font-size:16.5px;line-height:1.65;font-weight:700;color:#5b4238}
 .hero-actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:14px}
+.x-accounts{margin-top:10px}
+.x-row{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin:0 -8px}
+.x-pill{display:inline-flex;align-items:center;gap:5px;background:#fff;border:2px solid var(--pink-line);
+  border-radius:999px;padding:5px 10px 5px 5px;min-height:38px;color:var(--ink);text-decoration:none;white-space:nowrap;
+  font-weight:900;font-size:12.5px;letter-spacing:-.01em;transition:transform .12s ease,border-color .12s ease}
+.x-pill:active{transform:scale(.97)}
+.x-pill:focus-visible{outline:3px solid var(--grass);outline-offset:2px}
+.x-mark{width:20px;height:20px;flex:none;border-radius:50%;background:var(--ink);color:#fff;
+  display:grid;place-items:center;font-family:"Fredoka","Nunito",sans-serif;font-weight:700;font-size:11px;line-height:1}
+@media(max-width:360px){.x-pill{font-size:11.5px;padding:5px 8px 5px 4px;gap:4px}.x-mark{width:18px;height:18px}}
 .btn{font-family:"Fredoka","Nunito",sans-serif;font-weight:600;letter-spacing:.01em;display:inline-flex;align-items:center;justify-content:center;gap:8px;border:none;border-radius:999px;
   padding:12px 20px;font-weight:900;font-size:15px;text-decoration:none;min-height:46px;transition:transform .12s ease}
 .btn:active{transform:scale(.97)}
@@ -76,7 +86,7 @@ section.view.active{display:block;animation:fadein .25s ease}
 .info-card h3{margin:0 0 6px;font-family:"Fredoka","Nunito",sans-serif;font-size:17px;color:var(--apple-deep)}
 .info-card p{margin:0;font-size:14px;line-height:1.6;font-weight:600;color:#5b4238}
 .info-card a{color:var(--grass-deep);font-weight:900}
-.searchbar{display:flex;gap:8px;margin:18px 0 12px}
+.searchbar{display:flex;gap:8px;margin:14px 0 12px}
 .searchbar input{flex:1;border:2px solid var(--pink-line);background:#fff;border-radius:999px;
   padding:13px 18px;font-size:15px;font-weight:700;color:var(--ink);outline:none;min-width:0}
 .searchbar input:focus{border-color:var(--pink)}
@@ -299,6 +309,13 @@ footer button{background:none;border:none;color:var(--ink-soft);font-weight:900;
         <div class="hero-actions">
           <button class="btn btn-apple" data-goto="katalog"><svg class="ic" aria-hidden="true"><use href="#ic-basket"/></svg> lihat katalog</button>
           <a class="btn btn-soft" href="https://bit.ly/aleyaraproof" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#ic-chat"/></svg> testimoni</a>
+        </div>
+        <div class="x-accounts" role="group" aria-label="Akun X aleyara">
+          <div class="x-row">
+            <a class="x-pill" href="https://x.com/aleypwa" target="_blank" rel="noopener" aria-label="Akun X aleyara @aleypwa"><span class="x-mark" aria-hidden="true">X</span>@aleypwa</a>
+            <a class="x-pill" href="https://x.com/aleywra" target="_blank" rel="noopener" aria-label="Akun X aleyara @aleywra"><span class="x-mark" aria-hidden="true">X</span>@aleywra</a>
+            <a class="x-pill" href="https://x.com/aleyaraw" target="_blank" rel="noopener" aria-label="Akun X aleyara @aleyaraw"><span class="x-mark" aria-hidden="true">X</span>@aleyaraw</a>
+          </div>
         </div>
       </div>
     </div>
