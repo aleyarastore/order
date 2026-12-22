@@ -94,6 +94,29 @@ section.view.active{display:block;animation:fadein .25s ease}
 .info-card h3{margin:0 0 6px;font-family:"Fredoka","Nunito",sans-serif;font-size:17px;color:var(--apple-deep)}
 .info-card p{margin:0;font-size:14px;line-height:1.6;font-weight:600;color:#5b4238}
 .info-card a{color:var(--grass-deep);font-weight:900}
+.acc-stack{display:grid;gap:12px;margin:16px 0}
+details.acc{background:var(--card);border:1.5px solid var(--pink-line);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden}
+details.acc>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:10px;padding:16px 18px;min-height:56px;
+  font-family:"Fredoka","Nunito",sans-serif;font-weight:600;font-size:17px;color:var(--grass-deep);background:linear-gradient(180deg,#fff,var(--pink-soft))}
+details.acc>summary::-webkit-details-marker{display:none}
+details.acc>summary::after{content:"›";margin-left:auto;font-size:26px;line-height:1;color:var(--apple);transition:transform .2s ease}
+details.acc[open]>summary::after{transform:rotate(90deg)}
+.acc-body{padding:6px 18px 18px;font-size:14.5px;font-weight:600;line-height:1.7;color:#5b4238}
+.acc-body ol,.acc-body ul{margin:8px 0;padding-left:22px}
+.acc-body li{margin:5px 0}
+.acc-body p{margin:10px 0 0}
+details.acc-sub{border:1.5px dashed var(--pink-line);border-radius:16px;margin-top:10px;background:#fffdf7;overflow:hidden}
+details.acc-sub>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:8px;padding:13px 15px;min-height:48px;
+  font-family:"Fredoka","Nunito",sans-serif;font-weight:600;font-size:15px;color:var(--apple-deep)}
+details.acc-sub>summary::-webkit-details-marker{display:none}
+details.acc-sub>summary::after{content:"›";margin-left:auto;font-size:23px;line-height:1;color:var(--grass);transition:transform .2s ease}
+details.acc-sub[open]>summary::after{transform:rotate(90deg)}
+.acc-sub-body{padding:0 15px 14px;font-size:14.5px;font-weight:600;line-height:1.7;color:#5b4238}
+.acc-sub-body ul{margin:4px 0;padding-left:20px}
+.acc-sub-body li{margin:4px 0}
+.acc-sub-body p{margin:4px 0}
+.field .hint{display:block;margin-top:5px;font-size:12.5px;font-weight:700;color:var(--ink-soft);line-height:1.5}
+@media(prefers-reduced-motion:reduce){details.acc>summary::after,details.acc-sub>summary::after{transition:none}}
 .searchbar{display:flex;gap:8px;margin:14px 0 12px}
 .searchbar input{flex:1;border:2px solid var(--pink-line);background:#fff;border-radius:999px;
   padding:13px 18px;font-size:15px;font-weight:700;color:var(--ink);outline:none;min-width:0}
@@ -313,6 +336,259 @@ footer button{background:none;border:none;color:var(--ink-soft);font-weight:900;
 .install-pill .ic{width:22px;height:22px}
 .install-steps{margin:0;padding-left:22px;font-weight:700;font-size:14.5px;line-height:1.8;color:#5b4238}
 .install-steps b{color:var(--grass-deep)}
+
+/* ============================================================
+   ANIMASI PREMIUM PICNIC — lucu, halus, ringan.
+   Cuma transform + opacity (compositor), tanpa library.
+   Kelopak sakura jatuh di belakang kartu, ikon menu aktif
+   loncat beda-beda, kartu katalog masuk bertahap, stamp
+   loyalty pop satu-satu, tab garansi geser lembut.
+   Semua mati total kalau user pakai prefers-reduced-motion.
+   ============================================================ */
+.wrap{position:relative;z-index:1}
+.petal-field{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:0}
+.petal-field span{position:absolute;top:-6vh;opacity:.45;will-change:transform;
+  animation:petal-fall linear infinite}
+.petal-field svg{display:block;width:100%;height:100%}
+.petal-field span:nth-child(1){left:4%;width:20px;height:20px;animation-duration:17s;animation-delay:-3s}
+.petal-field span:nth-child(2){left:16%;width:14px;height:14px;animation-duration:22s;animation-delay:-11s;opacity:.35}
+.petal-field span:nth-child(3){left:82%;width:24px;height:24px;animation-duration:19s;animation-delay:-7s}
+.petal-field span:nth-child(4){left:93%;width:15px;height:15px;animation-duration:24s;animation-delay:-15s;opacity:.35}
+.petal-field span:nth-child(5){left:64%;width:13px;height:13px;animation-duration:26s;animation-delay:-19s;opacity:.3}
+.petal-field span:nth-child(6){left:36%;width:16px;height:16px;animation-duration:21s;animation-delay:-9s;opacity:.32}
+@keyframes petal-fall{
+  0%{transform:translate3d(0,-6vh,0) rotate(0deg)}
+  25%{transform:translate3d(2.4vw,24vh,0) rotate(95deg)}
+  50%{transform:translate3d(-1.6vw,52vh,0) rotate(185deg)}
+  75%{transform:translate3d(2vw,80vh,0) rotate(275deg)}
+  100%{transform:translate3d(-1vw,110vh,0) rotate(360deg)}}
+
+/* hero: banner zoom napas pelan, taplak gingham jalan, logo goyang */
+.hero img.banner{animation:banner-breathe 14s ease-in-out infinite alternate}
+@keyframes banner-breathe{from{transform:scale(1.02)}to{transform:scale(1.09) translateY(-1.5%)}}
+.gingham{animation:gingham-slide 5s linear infinite}
+@keyframes gingham-slide{to{background-position:36px 0,36px 0,0 0}}
+.logo-polaroid{animation:logo-sway 4.6s ease-in-out infinite;transform-origin:50% 12%}
+@keyframes logo-sway{
+  0%,100%{transform:rotate(-2.4deg) translateY(0)}
+  50%{transform:rotate(1.2deg) translateY(-4px)}}
+.store-name{animation:pop-in .6s cubic-bezier(.34,1.56,.64,1) backwards}
+.open-badge{animation:rise-in .55s .12s cubic-bezier(.22,1,.36,1) backwards}
+.open-badge .dot{animation:dot-ring 2s ease-out infinite}
+@keyframes dot-ring{
+  0%{box-shadow:0 0 0 0 rgba(111,168,79,.45)}
+  70%{box-shadow:0 0 0 7px rgba(111,168,79,0)}
+  100%{box-shadow:0 0 0 0 rgba(111,168,79,0)}}
+.open-badge.closed .dot{animation-name:dot-ring-red}
+@keyframes dot-ring-red{
+  0%{box-shadow:0 0 0 0 rgba(217,43,58,.4)}
+  70%{box-shadow:0 0 0 7px rgba(217,43,58,0)}
+  100%{box-shadow:0 0 0 0 rgba(217,43,58,0)}}
+.hero-actions .btn{animation:rise-in .55s cubic-bezier(.22,1,.36,1) backwards}
+.hero-actions .btn:nth-child(2){animation-delay:.1s}
+.x-pill{animation:rise-in .5s cubic-bezier(.22,1,.36,1) backwards}
+.x-pill:nth-child(2){animation-delay:.07s}
+.x-pill:nth-child(3){animation-delay:.14s}
+.x-mark{transition:transform .25s cubic-bezier(.34,1.56,.64,1)}
+
+@keyframes pop-in{from{opacity:0;transform:scale(.82)}to{opacity:1;transform:scale(1)}}
+@keyframes rise-in{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+@keyframes card-in{
+  from{opacity:0;transform:translateY(16px) scale(.97)}
+  to{opacity:1;transform:translateY(0) scale(1)}}
+
+/* pindah view: judul + kartu naik lembut bertahap */
+section.view.active .sec-title{animation:rise-in .45s cubic-bezier(.22,1,.36,1) backwards}
+section.view.active .sec-title .ic{animation:icon-pop .6s .08s cubic-bezier(.34,1.8,.64,1) backwards}
+@keyframes icon-pop{
+  0%{transform:scale(.4) rotate(-14deg)}
+  60%{transform:scale(1.22) rotate(6deg)}
+  100%{transform:scale(1) rotate(0)}}
+#view-loyalty.active>.card,#view-garansi.active>.card,
+#view-keranjang.active>.card{animation:card-in .5s cubic-bezier(.22,1,.36,1) backwards}
+#view-garansi.active>.card:nth-of-type(2){animation-delay:.09s}
+#view-loyalty.active>.card:nth-of-type(2){animation-delay:.09s}
+
+/* menu tile home: masuk bertahap, ikonnya bobbing santai */
+#view-home.active .menu-tile{animation:card-in .5s cubic-bezier(.22,1,.36,1) backwards}
+#view-home.active .menu-tile:nth-child(2){animation-delay:.06s}
+#view-home.active .menu-tile:nth-child(3){animation-delay:.12s}
+#view-home.active .menu-tile:nth-child(4){animation-delay:.18s}
+#view-home.active .menu-tile:nth-child(5){animation-delay:.24s}
+.menu-tile{transition:transform .2s ease,box-shadow .2s ease}
+.menu-tile .ic{animation:icon-bob 3.2s ease-in-out infinite}
+.menu-tile:nth-child(2) .ic{animation-delay:-.7s}
+.menu-tile:nth-child(3) .ic{animation-delay:-1.4s}
+.menu-tile:nth-child(4) .ic{animation-delay:-2.1s}
+.menu-tile:nth-child(5) .ic{animation-delay:-2.8s}
+@keyframes icon-bob{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-4px) rotate(3deg)}}
+#view-home.active .info-card{animation:card-in .5s cubic-bezier(.22,1,.36,1) backwards}
+#view-home.active .info-card:nth-child(2){animation-delay:.07s}
+#view-home.active .info-card:nth-child(3){animation-delay:.14s}
+#view-home.active .info-card:nth-child(4){animation-delay:.21s}
+.info-card{transition:transform .2s ease,box-shadow .2s ease}
+
+/* menu bawah: tombol aktif membal, tiap ikon geraknya beda */
+.bottom-nav button{transition:background .25s ease,color .25s ease,transform .15s ease}
+.bottom-nav button:active{transform:scale(.93)}
+.bottom-nav button.active{animation:nav-pill-pop .45s cubic-bezier(.34,1.56,.64,1)}
+@keyframes nav-pill-pop{0%{transform:scale(.88)}55%{transform:scale(1.06)}100%{transform:scale(1)}}
+.bottom-nav button.active[data-goto="home"] .ic{animation:nav-home .6s cubic-bezier(.34,1.8,.64,1)}
+@keyframes nav-home{
+  0%{transform:translateY(2px) scale(.8)}
+  45%{transform:translateY(-7px) scale(1.14) rotate(-4deg)}
+  70%{transform:translateY(0) scale(1.04)}
+  100%{transform:translateY(-2px) scale(1.08)}}
+.bottom-nav button.active[data-goto="katalog"] .ic{animation:nav-basket .65s ease}
+@keyframes nav-basket{
+  0%{transform:translateY(-2px) scale(1.08) rotate(0)}
+  25%{transform:translateY(-5px) scale(1.14) rotate(-11deg)}
+  55%{transform:translateY(-5px) scale(1.14) rotate(9deg)}
+  80%{transform:translateY(-3px) scale(1.1) rotate(-4deg)}
+  100%{transform:translateY(-2px) scale(1.08) rotate(0)}}
+.bottom-nav button.active[data-goto="keranjang"] .ic{animation:nav-cart .65s ease}
+@keyframes nav-cart{
+  0%{transform:translateY(-2px) scale(1.08)}
+  30%{transform:translate(-3px,-4px) scale(1.14) rotate(-7deg)}
+  60%{transform:translate(3px,-4px) scale(1.14) rotate(6deg)}
+  100%{transform:translateY(-2px) scale(1.08)}}
+.bottom-nav button.active[data-goto="loyalty"] .ic{animation:nav-blossom .7s cubic-bezier(.34,1.56,.64,1)}
+@keyframes nav-blossom{
+  0%{transform:translateY(-2px) scale(.7) rotate(0)}
+  55%{transform:translateY(-6px) scale(1.28) rotate(72deg)}
+  100%{transform:translateY(-2px) scale(1.08) rotate(72deg)}}
+.bottom-nav button.active[data-goto="garansi"] .ic{animation:nav-scroll .65s ease}
+@keyframes nav-scroll{
+  0%{transform:translateY(3px) scale(.85) rotate(6deg)}
+  50%{transform:translateY(-6px) scale(1.15) rotate(-6deg)}
+  100%{transform:translateY(-2px) scale(1.08) rotate(0)}}
+
+/* katalog: kartu masuk bertahap, logo miring lucu, chip membal */
+.grid .mini-card:nth-child(-n+12){animation:card-in .5s cubic-bezier(.22,1,.36,1) backwards}
+.grid .mini-card:nth-child(2){animation-delay:.04s}
+.grid .mini-card:nth-child(3){animation-delay:.08s}
+.grid .mini-card:nth-child(4){animation-delay:.12s}
+.grid .mini-card:nth-child(5){animation-delay:.16s}
+.grid .mini-card:nth-child(6){animation-delay:.2s}
+.grid .mini-card:nth-child(7){animation-delay:.24s}
+.grid .mini-card:nth-child(8){animation-delay:.28s}
+.grid .mini-card:nth-child(9){animation-delay:.32s}
+.grid .mini-card:nth-child(10){animation-delay:.36s}
+.grid .mini-card:nth-child(11){animation-delay:.4s}
+.grid .mini-card:nth-child(12){animation-delay:.44s}
+.mini-card{transition:transform .2s ease,box-shadow .2s ease}
+.mini-card .p-tile{transition:transform .3s cubic-bezier(.34,1.56,.64,1)}
+.mini-card:active .p-tile{transform:rotate(-6deg) scale(1.08)}
+.mini-pick{transition:transform .18s ease,background .18s ease}
+.mini-card:active .mini-pick{transform:scale(.96)}
+.chip{transition:transform .18s ease,background .18s ease,color .18s ease,border-color .18s ease}
+.chip:active{transform:scale(.94)}
+.chip.active{animation:chip-pop .4s cubic-bezier(.34,1.8,.64,1)}
+@keyframes chip-pop{0%{transform:scale(.86)}60%{transform:scale(1.1)}100%{transform:scale(1)}}
+.searchbar input,.field input,.field textarea,.field select{
+  transition:border-color .2s ease,box-shadow .2s ease}
+.searchbar input:focus,.field input:focus,.field textarea:focus,.field select:focus{
+  box-shadow:0 0 0 4px rgba(246,165,184,.3)}
+.opt{transition:transform .18s ease,border-color .18s ease,background .18s ease}
+.opt:active{transform:scale(.95)}
+.opt.selected{animation:chip-pop .38s cubic-bezier(.34,1.8,.64,1)}
+.sheet{animation:sheet-spring .42s cubic-bezier(.22,1.25,.36,1)}
+@keyframes sheet-spring{
+  from{transform:translate(-50%,64px);opacity:0}
+  to{transform:translate(-50%,0);opacity:1}}
+.sheet-backdrop{animation:backdrop-in .25s ease}
+@keyframes backdrop-in{from{opacity:0}to{opacity:1}}
+.sheet .p-tile{animation:icon-pop .55s .1s cubic-bezier(.34,1.8,.64,1) backwards}
+
+/* tombol utama: kilau lewat + membal pas ditekan */
+.btn{position:relative;overflow:hidden;transition:transform .15s ease,box-shadow .2s ease}
+.btn-wa::after,.btn-apple::after,.btn-grass::after{content:"";position:absolute;top:0;bottom:0;
+  left:-70%;width:45%;pointer-events:none;transform:skewX(-18deg);
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.45),transparent)}
+.btn-wa:active::after,.btn-apple:active::after,.btn-grass:active::after{
+  animation:btn-shine .55s ease}
+@keyframes btn-shine{to{left:125%}}
+.qty button{transition:transform .15s ease}
+.qty button:active{transform:scale(.86)}
+.cart-item{animation:rise-in .4s cubic-bezier(.22,1,.36,1) backwards}
+.toast{transition:opacity .25s ease,transform .38s cubic-bezier(.34,1.56,.64,1)}
+.install-pill .ic{animation:icon-bob 2.8s ease-in-out infinite}
+
+/* loyalty: kartu melayang, stamp pop satu-satu, QR napas */
+.loy-img{animation:loy-float 5.5s ease-in-out infinite}
+@keyframes loy-float{
+  0%,100%{transform:translateY(0) rotate(-.3deg)}
+  50%{transform:translateY(-5px) rotate(.3deg)}}
+.stamp{animation:stamp-in .45s cubic-bezier(.22,1,.36,1) backwards}
+.stamp.full{animation-name:stamp-pop;animation-duration:.6s;
+  animation-timing-function:cubic-bezier(.34,1.8,.64,1)}
+.stamp:nth-child(2){animation-delay:.07s}
+.stamp:nth-child(3){animation-delay:.14s}
+.stamp:nth-child(4){animation-delay:.21s}
+.stamp:nth-child(5){animation-delay:.28s}
+.stamp:nth-child(6){animation-delay:.35s}
+.stamp:nth-child(7){animation-delay:.42s}
+.stamp:nth-child(8){animation-delay:.49s}
+@keyframes stamp-in{from{opacity:0;transform:translateY(10px) scale(.9)}to{opacity:1;transform:none}}
+@keyframes stamp-pop{
+  0%{opacity:0;transform:scale(.4) rotate(-10deg)}
+  60%{opacity:1;transform:scale(1.14) rotate(4deg)}
+  100%{opacity:1;transform:scale(1) rotate(0)}}
+.stamp.full::after{content:"";position:absolute;top:5px;right:5px;width:9px;height:9px;
+  border-radius:50%;background:radial-gradient(circle,#fff 0 28%,#f6a5b8 55%,transparent 72%);
+  animation:sparkle 1.8s ease-in-out infinite}
+@keyframes sparkle{0%,100%{transform:scale(.55);opacity:.5}50%{transform:scale(1.25);opacity:1}}
+.qr-box{animation:qr-breathe 3.6s ease-in-out infinite}
+@keyframes qr-breathe{
+  0%,100%{transform:translateY(0);box-shadow:0 8px 20px rgba(122,74,52,.12)}
+  50%{transform:translateY(-3px);box-shadow:0 14px 28px rgba(217,43,58,.16)}}
+.reward-list li{transition:transform .18s ease}
+#view-loyalty.active .reward-list li{animation:rise-in .45s cubic-bezier(.22,1,.36,1) backwards}
+#view-loyalty.active .reward-list li:nth-child(2){animation-delay:.08s}
+#view-loyalty.active .reward-list li:nth-child(3){animation-delay:.16s}
+.loy-progress{animation:pop-in .5s .3s cubic-bezier(.34,1.56,.64,1) backwards}
+
+/* garansi: tab membal, pane geser, hasil klaim pop */
+.claim-tabs button{transition:background .25s ease,color .25s ease,transform .15s ease,box-shadow .25s ease}
+.claim-tabs button:active{transform:scale(.96)}
+.claim-tabs button.active{animation:nav-pill-pop .45s cubic-bezier(.34,1.56,.64,1)}
+.claim-tabs button.active .ic{animation:icon-pop .55s cubic-bezier(.34,1.8,.64,1)}
+.claim-pane.active{animation:pane-in .38s cubic-bezier(.22,1,.36,1)}
+@keyframes pane-in{from{opacity:0;transform:translateX(14px)}to{opacity:1;transform:none}}
+.claim-result.show,.msg.show,.shot-preview.show,.scan-confirm.show{
+  animation:pop-in .42s cubic-bezier(.34,1.56,.64,1)}
+.status.diproses{animation:status-pulse 1.6s ease-in-out infinite}
+@keyframes status-pulse{0%,100%{opacity:1}50%{opacity:.55}}
+.scan-frame{animation:scan-pulse 1.5s ease-in-out infinite}
+@keyframes scan-pulse{
+  0%,100%{transform:translate(-50%,-50%) scale(1);opacity:.85}
+  50%{transform:translate(-50%,-50%) scale(1.045);opacity:1}}
+
+/* hover cuma buat perangkat yang beneran punya hover (desktop) */
+@media(hover:hover){
+  .mini-card:hover,.menu-tile:hover{transform:translateY(-4px);
+    box-shadow:0 16px 34px rgba(122,74,52,.2)}
+  .mini-card:hover .p-tile{transform:rotate(-6deg) scale(1.1)}
+  .info-card:hover{transform:translateY(-3px);box-shadow:0 16px 34px rgba(122,74,52,.18)}
+  .info-card:hover h3 .ic{animation:cart-wiggle .55s ease}
+  .btn:hover{transform:translateY(-2px)}
+  .btn-wa:hover::after,.btn-apple:hover::after,.btn-grass:hover::after{
+    animation:btn-shine .65s ease}
+  .chip:hover{transform:translateY(-2px)}
+  .x-pill:hover{transform:translateY(-2px)}
+  .x-pill:hover .x-mark{transform:rotate(-12deg) scale(1.12)}
+  .opt:hover{transform:translateY(-2px)}
+  .bottom-nav button:not(.active):hover .ic{transform:translateY(-3px) scale(1.08)}
+  .reward-list li:hover{transform:translateX(4px)}
+}
+
+/* hormati user yang matiin animasi di HP-nya */
+@media(prefers-reduced-motion:reduce){
+  .petal-field{display:none}
+  *,*::before,*::after{
+    animation-duration:.01ms!important;animation-iteration-count:1!important;
+    transition-duration:.01ms!important}
+}
 </style>
 </head>
 <body>
@@ -414,6 +690,14 @@ footer button{background:none;border:none;color:var(--ink-soft);font-weight:900;
 <path d="M20.5 40h7" stroke="#47702f" stroke-width="2.8" stroke-linecap="round"/>
 </symbol>
 </defs></svg>
+<div class="petal-field" aria-hidden="true">
+  <span><svg><use href="#ic-blossom"/></svg></span>
+  <span><svg><use href="#ic-blossom"/></svg></span>
+  <span><svg><use href="#ic-blossom"/></svg></span>
+  <span><svg><use href="#ic-blossom"/></svg></span>
+  <span><svg><use href="#ic-blossom"/></svg></span>
+  <span><svg><use href="#ic-blossom"/></svg></span>
+</div>
 <div class="wrap">
 
   <section class="view active" id="view-home">
@@ -427,7 +711,8 @@ footer button{background:none;border:none;color:var(--ink-soft);font-weight:900;
         <p class="wording" id="homeWording">◎ ◍ ⊹ ˖ aloo kak.. need apa? ✿ kedai mungiL ini buka untukmu! lengkap dan trusted ⊹ ⑅ udah banyak testi gaperlu ragu, mari order ♡</p>
         <div class="hero-actions">
           <button class="btn btn-apple" data-goto="katalog"><svg class="ic" aria-hidden="true"><use href="#ic-basket"/></svg> lihat katalog</button>
-          <a class="btn btn-soft" href="https://bit.ly/aleyaraproof" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#ic-chat"/></svg> testimoni</a>
+          <a class="btn btn-soft" href="https://bit.ly/testibycustku" data-testi-link target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#ic-chat"/></svg> testimoni</a>
+          <a class="btn btn-wa" data-wa-second target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#ic-chat"/></svg> Chat Admin 2</a>
         </div>
         <div class="x-accounts" role="group" aria-label="Akun X aleyara">
           <div class="x-row">
@@ -444,7 +729,7 @@ footer button{background:none;border:none;color:var(--ink-soft);font-weight:900;
         <svg class="ic" aria-hidden="true"><use href="#ic-basket"/></svg>
         <b>katalog</b><span>etalase app premium, tap produk buat lihat variannya</span>
       </button>
-      <a class="menu-tile" href="https://bit.ly/aleyaraproof" target="_blank" rel="noopener">
+      <a class="menu-tile" href="https://bit.ly/testibycustku" data-testi-link target="_blank" rel="noopener">
         <svg class="ic" aria-hidden="true"><use href="#ic-chat"/></svg>
         <b>testimoni</b><span>udah banyak testi, gaperlu ragu</span>
       </a>
@@ -458,7 +743,7 @@ footer button{background:none;border:none;color:var(--ink-soft);font-weight:900;
       </button>
       <button class="menu-tile wide" data-goto="garansi">
         <svg class="ic" aria-hidden="true"><use href="#ic-scroll"/></svg>
-        <span><b>garansi &amp; aturan toko</b><br><span>klaim garansi, lacak status, cara order, pembayaran, jam buka — dibaca dulu sebelum order ya kak</span></span>
+        <span><b>garansi &amp; aturan toko</b><br><span>klaim garansi, How to Order, Terms &amp; Conditions, FAQ — dibaca dulu sebelum order ya kak</span></span>
       </button>
     </div>
   </section>
@@ -473,7 +758,7 @@ footer button{background:none;border:none;color:var(--ink-soft);font-weight:900;
     <div class="chips" id="chipsKatalog"></div>
     <div class="grid" id="gridKatalog"></div>
     <div class="note-box">nggak nemu app yang kakak cari? tanya aja ke admin lewat WhatsApp, siapa tau ada stoknya 🌸
-      <div style="margin-top:10px"><a class="btn btn-wa btn-sm" id="waAskBtn" target="_blank" rel="noopener">tanya admin di WhatsApp</a></div>
+      <div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap"><a class="btn btn-wa btn-sm" id="waAskBtn" target="_blank" rel="noopener">tanya admin di WhatsApp</a><a class="btn btn-soft btn-sm" data-wa-second target="_blank" rel="noopener">Chat Admin 2</a></div>
     </div>
   </section>
 
@@ -490,12 +775,18 @@ footer button{background:none;border:none;color:var(--ink-soft);font-weight:900;
       <div id="cartForm" style="display:none">
         <div class="total-row"><span>total</span><span class="amt" id="cartTotal">Rp0</span></div>
         <div style="height:14px"></div>
-        <div class="field"><label for="buyerName">nama kakak</label>
-          <input id="buyerName" placeholder="nama panggilan aja boleh" autocomplete="name"></div>
-        <div class="field"><label for="buyerPhone">nomor WhatsApp (buat loyalty stamp)</label>
-          <input id="buyerPhone" placeholder="08xxxxxxxxxx" inputmode="tel" autocomplete="tel"></div>
-        <div class="field"><label for="buyerNote">catatan (opsional)</label>
-          <textarea id="buyerNote" rows="2" placeholder="mis. buat HP android ya kak"></textarea></div>
+        <div class="msg" id="checkoutMsg"></div>
+        <div class="field"><label for="buyerName">Nama / username X *</label>
+          <input id="buyerName" placeholder="mis. @usernameX atau nama kakak" autocomplete="name"></div>
+        <div class="field"><label for="buyerPhone">Nomor WhatsApp *</label>
+          <input id="buyerPhone" placeholder="08xxxxxxxxxx" inputmode="tel" autocomplete="tel">
+          <span class="hint">nomor aktif ya kak, buat konfirmasi order + loyalty stamp</span></div>
+        <div class="field"><label for="buyerDevice">Merk device *</label>
+          <input id="buyerDevice" placeholder="mis. Samsung, iPhone, Xiaomi, laptop Windows" autocomplete="off"></div>
+        <div class="field"><label for="buyerLocation">Lokasi *</label>
+          <input id="buyerLocation" placeholder="mis. Jakarta Selatan" autocomplete="address-level2"></div>
+        <div class="field"><label for="buyerNote">Catatan khusus (opsional)</label>
+          <textarea id="buyerNote" rows="2" placeholder="mis. email pribadi untuk Canva: nama@email.com"></textarea></div>
         <div class="note-box">pembayaran <b>QRIS only</b> ya kak, gambar QRIS-nya dikirim admin lewat WhatsApp setelah stok dikonfirmasi. Belanja minimal Rp20.000 dapat 1 loyalty stamp 🌸</div>
         <button class="btn btn-wa" id="checkoutBtn" style="width:100%"><svg class="ic" aria-hidden="true"><use href="#ic-apple"/></svg> checkout lewat WhatsApp</button>
       </div>
@@ -601,8 +892,103 @@ footer button{background:none;border:none;color:var(--ink-soft);font-weight:900;
         <div class="note-box" style="margin-bottom:0">proses garansi dibantu sampai selesai ya kak. Waktunya bisa cepat bisa lambat, tergantung prosesnya, jadi mohon ditunggu dengan sabar. Garansi berupa <b>replacement (akun pengganti)</b>, bukan refund. Siapkan kode order dan screenshot kendalanya biar admin gampang ngeceknya 🍎</div>
       </div>
     </div>
-    <div class="card"><div id="rulesText" class="small" style="font-size:14.5px;color:#5b4238;white-space:pre-line"></div>
-      <div style="margin-top:14px"><a class="btn btn-wa btn-sm" id="waGaransiBtn" target="_blank" rel="noopener">tanya garansi di WhatsApp</a></div>
+
+    <div class="acc-stack">
+      <details class="acc" open>
+        <summary>🎀 HOW TO ORDER — ALEYARA STORE</summary>
+        <div class="acc-body">
+          <ol>
+            <li>Pilih produk yang kamu inginkan, tentukan varian serta durasinya, lalu masukkan ke keranjang.</li>
+            <li>Buka keranjang dan lanjutkan ke checkout dengan mengisi data pesanan.</li>
+            <li>Setelah checkout, kamu akan otomatis diarahkan ke WhatsApp Aleyara Store.</li>
+            <li>Tunggu konfirmasi admin mengenai stok, detail pesanan, dan total pembayaran.</li>
+            <li>Jika semuanya sudah sesuai, lakukan pembayaran melalui metode yang diberikan admin.</li>
+            <li>Kirim bukti pembayaran dan tunggu pesananmu diproses. Akun akan dikirim setelah proses selesai.</li>
+          </ol>
+          <p>Thank you for shopping at Aleyara Store! ♡</p>
+        </div>
+      </details>
+
+      <details class="acc">
+        <summary>📋 TERMS &amp; CONDITIONS</summary>
+        <div class="acc-body">
+          <details class="acc-sub"><summary>1. Pemesanan</summary><div class="acc-sub-body"><ul>
+            <li>Pastikan produk, varian, dan durasi yang dipilih sudah sesuai.</li>
+            <li>Checkout melalui website belum berarti pesanan langsung diproses.</li>
+            <li>Pesanan wajib dikonfirmasi terlebih dahulu melalui WhatsApp admin.</li>
+            <li>Ketersediaan stok akan diperiksa sebelum pembayaran dilakukan.</li>
+          </ul></div></details>
+          <details class="acc-sub"><summary>2. Pembayaran</summary><div class="acc-sub-body"><ul>
+            <li>Pembayaran dilakukan melalui WhatsApp setelah mendapatkan konfirmasi admin.</li>
+            <li>Jangan melakukan pembayaran sebelum menerima instruksi dari admin.</li>
+            <li>Pesanan akan diproses setelah pembayaran berhasil dikonfirmasi.</li>
+            <li>Simpan bukti pembayaran sampai pesanan selesai.</li>
+          </ul></div></details>
+          <details class="acc-sub"><summary>3. Waktu Pengerjaan</summary><div class="acc-sub-body"><ul>
+            <li>Estimasi pengerjaan normal sekitar 5–30 menit setelah pembayaran dikonfirmasi.</li>
+            <li>Dalam kondisi tertentu, proses dapat membutuhkan waktu hingga 1×24 jam.</li>
+            <li>Jika terdapat keterlambatan, admin akan memberikan informasi kepada customer.</li>
+            <li>Mohon bersabar dan hindari mengirim pesan berulang selama proses berlangsung.</li>
+          </ul></div></details>
+          <details class="acc-sub"><summary>4. Garansi</summary><div class="acc-sub-body"><ul>
+            <li>Garansi mengikuti durasi dan ketentuan yang berlaku pada masing-masing produk.</li>
+            <li>Customer wajib menyimpan bukti login berupa screenshot setelah akun berhasil digunakan.</li>
+            <li>Klaim garansi wajib disertai bukti kendala yang jelas.</li>
+            <li>Kerusakan atau kendala akibat tindakan customer yang melanggar ketentuan tidak termasuk tanggungan garansi.</li>
+            <li>Setiap klaim akan diperiksa terlebih dahulu oleh admin.</li>
+          </ul></div></details>
+          <details class="acc-sub"><summary>5. Proses Klaim Garansi</summary><div class="acc-sub-body"><ul>
+            <li>Hubungi admin melalui WhatsApp.</li>
+            <li>Sertakan ID pesanan dan screenshot kendala.</li>
+            <li>Tunggu proses pengecekan dari admin.</li>
+            <li>Estimasi penanganan akan diinformasikan sesuai jenis kendala dan antrean.</li>
+          </ul></div></details>
+          <details class="acc-sub"><summary>6. Pembatalan &amp; Refund</summary><div class="acc-sub-body"><ul>
+            <li>Pastikan seluruh detail pesanan sudah benar sebelum melakukan pembayaran.</li>
+            <li>Jika stok tidak tersedia, admin akan menginformasikan pilihan penyelesaian kepada customer.</li>
+            <li>Pengajuan pembatalan atau refund akan ditinjau berdasarkan kondisi pesanan dan ketentuan yang berlaku.</li>
+            <li>Pesanan yang sudah diproses tidak dapat dibatalkan secara sepihak.</li>
+          </ul></div></details>
+          <details class="acc-sub"><summary>7. Perpanjangan Akun (Renewal)</summary><div class="acc-sub-body"><ul>
+            <li>Pengajuan renewal dapat dilakukan melalui WhatsApp admin.</li>
+            <li>Pastikan menghubungi admin sebelum masa aktif akun berakhir.</li>
+            <li>Harga, ketersediaan, dan estimasi pengerjaan renewal akan dikonfirmasi terlebih dahulu.</li>
+          </ul></div></details>
+          <details class="acc-sub"><summary>8. Etika Komunikasi</summary><div class="acc-sub-body"><ul>
+            <li>Gunakan bahasa yang sopan dan saling menghargai.</li>
+            <li>Hindari spam atau mengirim pesan berulang dalam waktu singkat.</li>
+            <li>Mohon menunggu admin membalas sesuai jam operasional.</li>
+            <li>Admin berhak menghentikan pelayanan apabila customer melakukan tindakan yang tidak pantas.</li>
+          </ul></div></details>
+          <details class="acc-sub"><summary>9. Ketentuan Produk</summary><div class="acc-sub-body"><ul>
+            <li>Setiap produk memiliki spesifikasi dan ketentuan penggunaan masing-masing.</li>
+            <li>Customer wajib membaca deskripsi produk sebelum melakukan pemesanan.</li>
+            <li>Untuk produk dengan sistem sharing, terdapat kemungkinan pembatasan akses atau penggunaan sesuai kebijakan penyedia layanan.</li>
+            <li>Pilihan private dan sharing memiliki ketentuan serta harga yang berbeda.</li>
+          </ul></div></details>
+          <details class="acc-sub"><summary>10. Persetujuan Ketentuan</summary><div class="acc-sub-body">
+            <p>Dengan melakukan pemesanan di Aleyara Store, customer dianggap telah membaca, memahami, dan menyetujui seluruh deskripsi produk serta ketentuan yang berlaku.</p>
+          </div></details>
+          <p>Terima kasih sudah mempercayakan kebutuhan premium app kamu kepada Aleyara Store. Happy shopping, sweeties! ♡</p>
+        </div>
+      </details>
+
+      <details class="acc">
+        <summary>🌷 ALEYARA STORE — FAQ</summary>
+        <div class="acc-body">
+          <details class="acc-sub"><summary>Berapa lama pesanan diproses?</summary><div class="acc-sub-body"><p>Pesanan biasanya diproses sekitar 5–30 menit setelah pembayaran dikonfirmasi. Jika terdapat kendala atau antrean, proses bisa membutuhkan waktu lebih lama hingga 1×24 jam. Admin akan menginformasikan terlebih dahulu jika ada keterlambatan.</p></div></details>
+          <details class="acc-sub"><summary>Bagaimana cara melakukan pembayaran?</summary><div class="acc-sub-body"><p>Setelah checkout melalui website, kamu akan otomatis diarahkan ke WhatsApp Aleyara Store. Admin akan membantu konfirmasi stok dan detail pesanan, kemudian memberikan informasi pembayaran. Pembayaran dilakukan melalui WhatsApp, bukan langsung di website.</p></div></details>
+          <details class="acc-sub"><summary>Apakah bisa pesan saat toko offline?</summary><div class="acc-sub-body"><p>Tentu bisa! Kamu tetap dapat melakukan checkout kapan saja. Namun, pesan dan konfirmasi akan dibalas setelah admin kembali online. Mohon bersabar menunggu balasan, yaa.</p></div></details>
+          <details class="acc-sub"><summary>Apakah semua akun bergaransi?</summary><div class="acc-sub-body"><p>Garansi mengikuti ketentuan masing-masing produk. Untuk mengajukan klaim, customer wajib menyertakan bukti screenshot saat akun berhasil login serta memenuhi seluruh syarat dan ketentuan garansi.</p></div></details>
+          <details class="acc-sub"><summary>Bagaimana jika akun mengalami kendala?</summary><div class="acc-sub-body"><p>Jangan panik! Silakan screenshot kendala yang dialami, lalu kirimkan kepada admin Aleyara Store melalui WhatsApp. Admin akan membantu memeriksa dan memberikan solusi sesuai ketentuan yang berlaku.</p></div></details>
+          <details class="acc-sub"><summary>Boleh tanya stok sebelum checkout?</summary><div class="acc-sub-body"><p>Tentu boleh! Kamu bisa menghubungi admin melalui tombol Chat Admin untuk menanyakan ketersediaan stok, pilihan paket, durasi, maupun informasi produk lainnya.</p></div></details>
+          <details class="acc-sub"><summary>Apakah harga di website sudah termasuk pembayaran?</summary><div class="acc-sub-body"><p>Harga yang tertera merupakan harga produk. Checkout hanya digunakan untuk mengirim detail pesanan ke WhatsApp, bukan sebagai bukti pembayaran. Silakan tunggu konfirmasi admin sebelum melakukan transfer.</p></div></details>
+          <details class="acc-sub"><summary>Bolehkah mengubah email atau password akun?</summary><div class="acc-sub-body"><p>Mohon tidak mengubah informasi login akun tanpa persetujuan admin. Perubahan data tanpa izin dapat memengaruhi akses akun dan ketentuan garansi.</p></div></details>
+        </div>
+      </details>
+    </div>
+    <div class="card" id="rulesCard" style="display:none"><div id="rulesText" class="small" style="font-size:14.5px;color:#5b4238;white-space:pre-line"></div>
+      <div style="margin-top:14px;display:flex;gap:8px;flex-wrap:wrap"><a class="btn btn-wa btn-sm" id="waGaransiBtn" target="_blank" rel="noopener">tanya garansi di WhatsApp</a><a class="btn btn-soft btn-sm" data-wa-second target="_blank" rel="noopener">Chat Admin 2</a></div>
     </div>
     <div class="info-grid">
       <div class="info-card">
@@ -619,7 +1005,7 @@ footer button{background:none;border:none;color:var(--ink-soft);font-weight:900;
       </div>
       <div class="info-card">
         <h3><svg class="ic" aria-hidden="true"><use href="#ic-chat"/></svg> testimoni</h3>
-        <p>udah banyak testi, gaperlu ragu. <a href="https://bit.ly/aleyaraproof" target="_blank" rel="noopener">lihat testimoni aleyara store</a></p>
+        <p>udah banyak testi, gaperlu ragu. <a href="https://bit.ly/testibycustku" data-testi-link target="_blank" rel="noopener">lihat testimoni aleyara store</a></p>
       </div>
     </div>
   </section>
@@ -637,11 +1023,11 @@ footer button{background:none;border:none;color:var(--ink-soft);font-weight:900;
       <button class="btn btn-grass" id="adminLoginBtn" style="width:100%">masuk admin</button>
       <details class="help">
         <summary>setup pertama kali (sekali aja)</summary>
-        <p class="small">1. Buka Supabase project <b>aleyara-store</b>, menu <b>SQL Editor</b>, paste isi file <a href="data:application/octet-stream;base64,LS0gPT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09Ci0tIGFsZXlhcmEgc3RvcmUg4oCUIHNldHVwIGRhdGFiYXNlIChNZWRpdW0pCi0tIENhcmEgcGFrYWk6IFN1cGFiYXNlIHByb2plY3QgYWxleWFyYS1zdG9yZSA+IFNRTCBFZGl0b3IgPgotLSBwYXN0ZSBzZW11YSBpc2kgZmlsZSBpbmkgPiBSdW4uIFNla2FsaSBhamEsIGFtYW4gZGl1bGFuZy4KLS0gU2V0ZWxhaCBSdW46IEF1dGhlbnRpY2F0aW9uID4gVXNlcnMgPiBBZGQgdXNlciAoZW1haWwgKwotLSBwYXNzd29yZCBhZG1pbiB0b2tvKSwgbGFsdSBpc2kgcHVibGlzaGFibGUga2V5IGtlIFNCX0tFWQotLSBkaSBpbmRleC5odG1sLgotLSA9PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT0KCmNyZWF0ZSBleHRlbnNpb24gaWYgbm90IGV4aXN0cyBwZ2NyeXB0bzsKCi0tIC0tLS0tLS0tLS0ga2F0YWxvZyAtLS0tLS0tLS0tCmNyZWF0ZSB0YWJsZSBpZiBub3QgZXhpc3RzIHB1YmxpYy5wcm9kdWN0cyAoCiAgaWQgdXVpZCBwcmltYXJ5IGtleSBkZWZhdWx0IGdlbl9yYW5kb21fdXVpZCgpLAogIG5hbWUgdGV4dCBub3QgbnVsbCwKICBjYXRlZ29yeSB0ZXh0IG5vdCBudWxsIGRlZmF1bHQgJ0xhaW5ueWEnLAogIGNvbG9yIHRleHQgbm90IG51bGwgZGVmYXVsdCAnIzZmYTg0ZicsCiAgbm90ZSB0ZXh0IG5vdCBudWxsIGRlZmF1bHQgJycsCiAgZ3JvdXBzIGpzb25iIG5vdCBudWxsIGRlZmF1bHQgJ1tdJzo6anNvbmIsCiAgYWN0aXZlIGJvb2xlYW4gbm90IG51bGwgZGVmYXVsdCB0cnVlLAogIHNvcnRfb3JkZXIgaW50IG5vdCBudWxsIGRlZmF1bHQgMCwKICBjcmVhdGVkX2F0IHRpbWVzdGFtcHR6IG5vdCBudWxsIGRlZmF1bHQgbm93KCkKKTsKCi0tIC0tLS0tLS0tLS0gcmVrYXBhbiBvcmRlciAtLS0tLS0tLS0tCmNyZWF0ZSB0YWJsZSBpZiBub3QgZXhpc3RzIHB1YmxpYy5vcmRlcnMgKAogIGlkIHV1aWQgcHJpbWFyeSBrZXkgZGVmYXVsdCBnZW5fcmFuZG9tX3V1aWQoKSwKICBjb2RlIHRleHQgbm90IG51bGwsCiAgYnV5ZXJfbmFtZSB0ZXh0LAogIGJ1eWVyX3Bob25lIHRleHQsCiAgbm90ZSB0ZXh0LAogIGl0ZW1zIGpzb25iIG5vdCBudWxsIGRlZmF1bHQgJ1tdJzo6anNvbmIsCiAgdG90YWwgYmlnaW50IG5vdCBudWxsIGRlZmF1bHQgMCwKICBzdGF0dXMgdGV4dCBub3QgbnVsbCBkZWZhdWx0ICdCZWx1bSBiYXlhcicKICAgIGNoZWNrIChzdGF0dXMgaW4gKCdCZWx1bSBiYXlhcicsJ0RpYmF5YXInLCdCYXRhbCcpKSwKICBzdGFtcF9naXZlbiBib29sZWFuIG5vdCBudWxsIGRlZmF1bHQgZmFsc2UsCiAgY3JlYXRlZF9hdCB0aW1lc3RhbXB0eiBub3QgbnVsbCBkZWZhdWx0IG5vdygpCik7CgotLSAtLS0tLS0tLS0tIGxveWFsdHkgLS0tLS0tLS0tLQpjcmVhdGUgdGFibGUgaWYgbm90IGV4aXN0cyBwdWJsaWMubG95YWx0eV9tZW1iZXJzICgKICBpZCB1dWlkIHByaW1hcnkga2V5IGRlZmF1bHQgZ2VuX3JhbmRvbV91dWlkKCksCiAgbmFtZSB0ZXh0IG5vdCBudWxsLAogIHBob25lIHRleHQgbm90IG51bGwgdW5pcXVlLAogIHN0YW1wcyBpbnQgbm90IG51bGwgZGVmYXVsdCAwIGNoZWNrIChzdGFtcHMgPj0gMCBhbmQgc3RhbXBzIDw9IDgpLAogIGZpcnN0X3N0YW1wX2F0IHRpbWVzdGFtcHR6LAogIGNyZWF0ZWRfYXQgdGltZXN0YW1wdHogbm90IG51bGwgZGVmYXVsdCBub3coKQopOwoKLS0gLS0tLS0tLS0tLSBwZW5nYXR1cmFuICh3b3JkaW5nIG9wZW4vY2xvc2UsIGF0dXJhbiB0b2tvKSAtLS0tLS0tLS0tCmNyZWF0ZSB0YWJsZSBpZiBub3QgZXhpc3RzIHB1YmxpYy5zZXR0aW5ncyAoCiAga2V5IHRleHQgcHJpbWFyeSBrZXksCiAgdmFsdWUgdGV4dCBub3QgbnVsbCBkZWZhdWx0ICcnCik7CgppbnNlcnQgaW50byBwdWJsaWMuc2V0dGluZ3MgKGtleSwgdmFsdWUpIHZhbHVlcwogICgnd29yZGluZ19vcGVuJywgJ/CThLIg4peOIPCTiJIgYWxvbyBrYWsgLiAuIG5lZWQgYXBhPyDil40g8JOIgyDiirkgy5Yga2VkYWkgbXVuZ2lMIGluaSBidWthIHVudHVrbXUhIGxlbmdrYXAgZGFuIHRydXN0ZWQg4oq5IOGymCDikYUgdWRhaCBiYW55YWsgdGVzdGkgZ2FwZXJsdSByYWd1LCBtYXJpIG9yZGVyIOK4neK4nSDwk4e8JyksCiAgKCd3b3JkaW5nX2Nsb3NlJywgJ/CThLIg4peOIPCTiJIgYWxvbyBrYWsgLiAuIGtlZGFpIG11bmdpTCBpbmkgbGFnaSB0dXR1cCBzZWJlbnRhciB5YWEg4oq5IGJ1a2EgbGFnaSBqYW0gMDguMDAgV0lCLCBtYXJpIG9yZGVyIGJlc29rIOK4neK4nSDwk4e8JyksCiAgKCdydWxlcycsICdhdHVyYW4gdG9rbyBsYWdpIGRpc2lhcGthbiB5YSBrYWssIG5hbnRpIHRhbXBpbCBkaSBzaW5pLiBTZW1lbnRhcmEgaW5pIHRhbnlhIGFkbWluIGxld2F0IFdoYXRzQXBwIGJ1YXQgaW5mbyBnYXJhbnNpIGRhbiBrZXRlbnR1YW4gb3JkZXJueWEg8J+MuCcpLAogICgnZm9yY2Vfc3RhdHVzJywgJ2F1dG8nKQpvbiBjb25mbGljdCAoa2V5KSBkbyBub3RoaW5nOwoKLS0gLS0tLS0tLS0tLSBSb3cgTGV2ZWwgU2VjdXJpdHkgLS0tLS0tLS0tLQphbHRlciB0YWJsZSBwdWJsaWMucHJvZHVjdHMgZW5hYmxlIHJvdyBsZXZlbCBzZWN1cml0eTsKYWx0ZXIgdGFibGUgcHVibGljLm9yZGVycyBlbmFibGUgcm93IGxldmVsIHNlY3VyaXR5OwphbHRlciB0YWJsZSBwdWJsaWMubG95YWx0eV9tZW1iZXJzIGVuYWJsZSByb3cgbGV2ZWwgc2VjdXJpdHk7CmFsdGVyIHRhYmxlIHB1YmxpYy5zZXR0aW5ncyBlbmFibGUgcm93IGxldmVsIHNlY3VyaXR5OwoKZ3JhbnQgc2VsZWN0IG9uIHB1YmxpYy5wcm9kdWN0cyB0byBhbm9uLCBhdXRoZW50aWNhdGVkOwpncmFudCBpbnNlcnQsIHVwZGF0ZSwgZGVsZXRlIG9uIHB1YmxpYy5wcm9kdWN0cyB0byBhdXRoZW50aWNhdGVkOwpncmFudCBpbnNlcnQgb24gcHVibGljLm9yZGVycyB0byBhbm9uLCBhdXRoZW50aWNhdGVkOwpncmFudCBzZWxlY3QsIHVwZGF0ZSwgZGVsZXRlIG9uIHB1YmxpYy5vcmRlcnMgdG8gYXV0aGVudGljYXRlZDsKZ3JhbnQgc2VsZWN0LCBpbnNlcnQsIHVwZGF0ZSwgZGVsZXRlIG9uIHB1YmxpYy5sb3lhbHR5X21lbWJlcnMgdG8gYXV0aGVudGljYXRlZDsKZ3JhbnQgc2VsZWN0IG9uIHB1YmxpYy5zZXR0aW5ncyB0byBhbm9uLCBhdXRoZW50aWNhdGVkOwpncmFudCBpbnNlcnQsIHVwZGF0ZSwgZGVsZXRlIG9uIHB1YmxpYy5zZXR0aW5ncyB0byBhdXRoZW50aWNhdGVkOwoKZHJvcCBwb2xpY3kgaWYgZXhpc3RzICJwcm9kdWN0cyBwdWJsaWMgcmVhZCIgb24gcHVibGljLnByb2R1Y3RzOwpjcmVhdGUgcG9saWN5ICJwcm9kdWN0cyBwdWJsaWMgcmVhZCIgb24gcHVibGljLnByb2R1Y3RzCiAgZm9yIHNlbGVjdCB0byBhbm9uLCBhdXRoZW50aWNhdGVkIHVzaW5nICh0cnVlKTsKZHJvcCBwb2xpY3kgaWYgZXhpc3RzICJwcm9kdWN0cyBhZG1pbiB3cml0ZSIgb24gcHVibGljLnByb2R1Y3RzOwpjcmVhdGUgcG9saWN5ICJwcm9kdWN0cyBhZG1pbiB3cml0ZSIgb24gcHVibGljLnByb2R1Y3RzCiAgZm9yIGFsbCB0byBhdXRoZW50aWNhdGVkIHVzaW5nICh0cnVlKSB3aXRoIGNoZWNrICh0cnVlKTsKCmRyb3AgcG9saWN5IGlmIGV4aXN0cyAib3JkZXJzIHB1YmxpYyBpbnNlcnQiIG9uIHB1YmxpYy5vcmRlcnM7CmNyZWF0ZSBwb2xpY3kgIm9yZGVycyBwdWJsaWMgaW5zZXJ0IiBvbiBwdWJsaWMub3JkZXJzCiAgZm9yIGluc2VydCB0byBhbm9uLCBhdXRoZW50aWNhdGVkIHdpdGggY2hlY2sgKHN0YXR1cyA9ICdCZWx1bSBiYXlhcicpOwpkcm9wIHBvbGljeSBpZiBleGlzdHMgIm9yZGVycyBhZG1pbiByZWFkIiBvbiBwdWJsaWMub3JkZXJzOwpjcmVhdGUgcG9saWN5ICJvcmRlcnMgYWRtaW4gcmVhZCIgb24gcHVibGljLm9yZGVycwogIGZvciBzZWxlY3QgdG8gYXV0aGVudGljYXRlZCB1c2luZyAodHJ1ZSk7CmRyb3AgcG9saWN5IGlmIGV4aXN0cyAib3JkZXJzIGFkbWluIHVwZGF0ZSIgb24gcHVibGljLm9yZGVyczsKY3JlYXRlIHBvbGljeSAib3JkZXJzIGFkbWluIHVwZGF0ZSIgb24gcHVibGljLm9yZGVycwogIGZvciB1cGRhdGUgdG8gYXV0aGVudGljYXRlZCB1c2luZyAodHJ1ZSkgd2l0aCBjaGVjayAodHJ1ZSk7CmRyb3AgcG9saWN5IGlmIGV4aXN0cyAib3JkZXJzIGFkbWluIGRlbGV0ZSIgb24gcHVibGljLm9yZGVyczsKY3JlYXRlIHBvbGljeSAib3JkZXJzIGFkbWluIGRlbGV0ZSIgb24gcHVibGljLm9yZGVycwogIGZvciBkZWxldGUgdG8gYXV0aGVudGljYXRlZCB1c2luZyAodHJ1ZSk7Cgpkcm9wIHBvbGljeSBpZiBleGlzdHMgImxveWFsdHkgYWRtaW4gYWxsIiBvbiBwdWJsaWMubG95YWx0eV9tZW1iZXJzOwpjcmVhdGUgcG9saWN5ICJsb3lhbHR5IGFkbWluIGFsbCIgb24gcHVibGljLmxveWFsdHlfbWVtYmVycwogIGZvciBhbGwgdG8gYXV0aGVudGljYXRlZCB1c2luZyAodHJ1ZSkgd2l0aCBjaGVjayAodHJ1ZSk7Cgpkcm9wIHBvbGljeSBpZiBleGlzdHMgInNldHRpbmdzIHB1YmxpYyByZWFkIiBvbiBwdWJsaWMuc2V0dGluZ3M7CmNyZWF0ZSBwb2xpY3kgInNldHRpbmdzIHB1YmxpYyByZWFkIiBvbiBwdWJsaWMuc2V0dGluZ3MKICBmb3Igc2VsZWN0IHRvIGFub24sIGF1dGhlbnRpY2F0ZWQgdXNpbmcgKHRydWUpOwpkcm9wIHBvbGljeSBpZiBleGlzdHMgInNldHRpbmdzIGFkbWluIHdyaXRlIiBvbiBwdWJsaWMuc2V0dGluZ3M7CmNyZWF0ZSBwb2xpY3kgInNldHRpbmdzIGFkbWluIHdyaXRlIiBvbiBwdWJsaWMuc2V0dGluZ3MKICBmb3IgYWxsIHRvIGF1dGhlbnRpY2F0ZWQgdXNpbmcgKHRydWUpIHdpdGggY2hlY2sgKHRydWUpOwoKLS0gLS0tLS0tLS0tLSBmdW5nc2kgbG95YWx0eSAoYnV5ZXIgYWtzZXMgbGV3YXQgUlBDIHNhamEpIC0tLS0tLS0tLS0KLS0gI3ZhcmlhYmxlX2NvbmZsaWN0IHVzZV9jb2x1bW4gd2FqaWIgYWRhOiBuYW1hIGtvbG9tIGhhc2lsCi0tIChuYW1lL3Bob25lL3N0YW1wcy9maXJzdF9zdGFtcF9hdCkgc2FtYSBkZW5nYW4gbmFtYSBrb2xvbSB0YWJlbCwKLS0gdGFucGEgYmFyaXMgaW5pIFBvc3RncmVzIGVycm9yOiBjb2x1bW4gcmVmZXJlbmNlICJwaG9uZSIgaXMgYW1iaWd1b3VzLgpjcmVhdGUgb3IgcmVwbGFjZSBmdW5jdGlvbiBwdWJsaWMubG95YWx0eV9yZWdpc3RlcihwX25hbWUgdGV4dCwgcF9waG9uZSB0ZXh0KQpyZXR1cm5zIHRhYmxlIChuYW1lIHRleHQsIHBob25lIHRleHQsIHN0YW1wcyBpbnQsIGZpcnN0X3N0YW1wX2F0IHRpbWVzdGFtcHR6KQpsYW5ndWFnZSBwbHBnc3FsIHNlY3VyaXR5IGRlZmluZXIgc2V0IHNlYXJjaF9wYXRoID0gcHVibGljIGFzICQkCiN2YXJpYWJsZV9jb25mbGljdCB1c2VfY29sdW1uCmJlZ2luCiAgaW5zZXJ0IGludG8gcHVibGljLmxveWFsdHlfbWVtYmVycyAobmFtZSwgcGhvbmUpCiAgdmFsdWVzICh0cmltKHBfbmFtZSksIHRyaW0ocF9waG9uZSkpCiAgb24gY29uZmxpY3QgKHBob25lKSBkbyBub3RoaW5nOwogIHJldHVybiBxdWVyeQogICAgc2VsZWN0IG0ubmFtZSwgbS5waG9uZSwgbS5zdGFtcHMsIG0uZmlyc3Rfc3RhbXBfYXQKICAgIGZyb20gcHVibGljLmxveWFsdHlfbWVtYmVycyBtIHdoZXJlIG0ucGhvbmUgPSB0cmltKHBfcGhvbmUpOwplbmQgJCQ7CgpjcmVhdGUgb3IgcmVwbGFjZSBmdW5jdGlvbiBwdWJsaWMubG95YWx0eV9sb29rdXAocF9waG9uZSB0ZXh0KQpyZXR1cm5zIHRhYmxlIChuYW1lIHRleHQsIHBob25lIHRleHQsIHN0YW1wcyBpbnQsIGZpcnN0X3N0YW1wX2F0IHRpbWVzdGFtcHR6KQpsYW5ndWFnZSBzcWwgc2VjdXJpdHkgZGVmaW5lciBzZXQgc2VhcmNoX3BhdGggPSBwdWJsaWMgYXMgJCQKICBzZWxlY3QgbS5uYW1lLCBtLnBob25lLCBtLnN0YW1wcywgbS5maXJzdF9zdGFtcF9hdAogIGZyb20gcHVibGljLmxveWFsdHlfbWVtYmVycyBtIHdoZXJlIG0ucGhvbmUgPSB0cmltKHBfcGhvbmUpOwokJDsKCi0tIHRhbWJhaCAxIHN0YW1wOiBoYW55YSBhZG1pbiBsb2dpbiB5YW5nIGJvbGVoIChkaXBhbmdnaWwgc2FhdAotLSBvcmRlciBkaXRhbmRhaSBEaWJheWFyIGRhbiB0b3RhbCA+PSBScDIwLjAwMCkKY3JlYXRlIG9yIHJlcGxhY2UgZnVuY3Rpb24gcHVibGljLmxveWFsdHlfYWRkX3N0YW1wKHBfcGhvbmUgdGV4dCkKcmV0dXJucyB0YWJsZSAobmFtZSB0ZXh0LCBwaG9uZSB0ZXh0LCBzdGFtcHMgaW50LCBmaXJzdF9zdGFtcF9hdCB0aW1lc3RhbXB0eikKbGFuZ3VhZ2UgcGxwZ3NxbCBzZWN1cml0eSBkZWZpbmVyIHNldCBzZWFyY2hfcGF0aCA9IHB1YmxpYyBhcyAkJAojdmFyaWFibGVfY29uZmxpY3QgdXNlX2NvbHVtbgpiZWdpbgogIGlmIGF1dGgucm9sZSgpIDw+ICdhdXRoZW50aWNhdGVkJyB0aGVuCiAgICByYWlzZSBleGNlcHRpb24gJ2hhbnlhIGFkbWluIHlhbmcgYmlzYSBtZW5hbWJhaCBzdGFtcCc7CiAgZW5kIGlmOwogIHVwZGF0ZSBwdWJsaWMubG95YWx0eV9tZW1iZXJzIG0KICBzZXQgc3RhbXBzID0gbGVhc3QoOCwgbS5zdGFtcHMgKyAxKSwKICAgICAgZmlyc3Rfc3RhbXBfYXQgPSBjb2FsZXNjZShtLmZpcnN0X3N0YW1wX2F0LCBub3coKSkKICB3aGVyZSBtLnBob25lID0gdHJpbShwX3Bob25lKTsKICByZXR1cm4gcXVlcnkKICAgIHNlbGVjdCBtLm5hbWUsIG0ucGhvbmUsIG0uc3RhbXBzLCBtLmZpcnN0X3N0YW1wX2F0CiAgICBmcm9tIHB1YmxpYy5sb3lhbHR5X21lbWJlcnMgbSB3aGVyZSBtLnBob25lID0gdHJpbShwX3Bob25lKTsKZW5kICQkOwoKcmV2b2tlIGFsbCBvbiBmdW5jdGlvbiBwdWJsaWMubG95YWx0eV9yZWdpc3Rlcih0ZXh0LCB0ZXh0KSBmcm9tIHB1YmxpYzsKcmV2b2tlIGFsbCBvbiBmdW5jdGlvbiBwdWJsaWMubG95YWx0eV9sb29rdXAodGV4dCkgZnJvbSBwdWJsaWM7CnJldm9rZSBhbGwgb24gZnVuY3Rpb24gcHVibGljLmxveWFsdHlfYWRkX3N0YW1wKHRleHQpIGZyb20gcHVibGljOwpncmFudCBleGVjdXRlIG9uIGZ1bmN0aW9uIHB1YmxpYy5sb3lhbHR5X3JlZ2lzdGVyKHRleHQsIHRleHQpIHRvIGFub24sIGF1dGhlbnRpY2F0ZWQ7CmdyYW50IGV4ZWN1dGUgb24gZnVuY3Rpb24gcHVibGljLmxveWFsdHlfbG9va3VwKHRleHQpIHRvIGFub24sIGF1dGhlbnRpY2F0ZWQ7CmdyYW50IGV4ZWN1dGUgb24gZnVuY3Rpb24gcHVibGljLmxveWFsdHlfYWRkX3N0YW1wKHRleHQpIHRvIGF1dGhlbnRpY2F0ZWQ7CgotLSBzZWxlc2FpLiBMYW5qdXQ6IGJ1YXQgdXNlciBhZG1pbiBkaSBBdXRoZW50aWNhdGlvbiwgbGFsdQotLSBpc2kgcHVibGlzaGFibGUga2V5IGtlIFNCX0tFWSBkaSBpbmRleC5odG1sIGRhbiB1cGxvYWQgdWxhbmcuCi0tID09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PQotLSBhbGV5YXJhIHN0b3JlIOKAlCB1cGRhdGUga2xhaW0gZ2FyYW5zaSBvbmxpbmUKLS0gQ2FyYSBwYWthaTogU3VwYWJhc2UgcHJvamVjdCBhbGV5YXJhLXN0b3JlID4gU1FMIEVkaXRvciA+Ci0tIHBhc3RlIHNlbXVhIGlzaSBmaWxlIGluaSA+IFJ1bi4gU2VrYWxpIGFqYSwgYW1hbiBkaXVsYW5nLgotLSBTZXRlbGFoIFJ1bjoga2xhaW0gZGFyaSBmb3JtIGJ1eWVyIHRlcnNpbXBhbiBvbmxpbmUsIHRhbXBpbAotLSBkaSBtZW51IGFkbWluIGdhcmFuc2ksIHN0YXR1cyBiaXNhIGRpdWJhaCBhZG1pbgotLSAoZGl0ZXJpbWEgLyBkaXByb3NlcyAvIHNlbGVzYWkpLCBkYW4gYnV5ZXIgYmlzYSBsYWNhayBzdGF0dXMKLS0gcGFrYWkga29kZSBrbGFpbS9vcmRlciArIG5vbW9yIFdBIHlhbmcgc2FtYSB3YWt0dSBrbGFpbS4KLS0gRGF0YSBrYXRhbG9nLCByZWthcGFuLCBkYW4gbG95YWx0eSB0aWRhayBiZXJ1YmFoLgotLSA9PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT0KCmNyZWF0ZSBleHRlbnNpb24gaWYgbm90IGV4aXN0cyBwZ2NyeXB0bzsKCmNyZWF0ZSB0YWJsZSBpZiBub3QgZXhpc3RzIHB1YmxpYy53YXJyYW50eV9jbGFpbXMgKAogIGlkIHV1aWQgcHJpbWFyeSBrZXkgZGVmYXVsdCBnZW5fcmFuZG9tX3V1aWQoKSwKICBjbGFpbV9jb2RlIHRleHQgbm90IG51bGwgdW5pcXVlLAogIG9yZGVyX2NvZGUgdGV4dCBub3QgbnVsbCwKICBwcm9kdWN0IHRleHQgbm90IG51bGwsCiAgYWNjb3VudCB0ZXh0IG5vdCBudWxsLAogIGRlc2NyaXB0aW9uIHRleHQgbm90IG51bGwsCiAgcGhvbmUgdGV4dCBub3QgbnVsbCwKICBzdGF0dXMgdGV4dCBub3QgbnVsbCBkZWZhdWx0ICdkaXRlcmltYScKICAgIGNoZWNrIChzdGF0dXMgaW4gKCdkaXRlcmltYScsJ2RpcHJvc2VzJywnc2VsZXNhaScpKSwKICBjcmVhdGVkX2F0IHRpbWVzdGFtcHR6IG5vdCBudWxsIGRlZmF1bHQgbm93KCksCiAgdXBkYXRlZF9hdCB0aW1lc3RhbXB0eiBub3QgbnVsbCBkZWZhdWx0IG5vdygpCik7CgphbHRlciB0YWJsZSBwdWJsaWMud2FycmFudHlfY2xhaW1zIGVuYWJsZSByb3cgbGV2ZWwgc2VjdXJpdHk7CgpncmFudCBzZWxlY3QsIHVwZGF0ZSwgZGVsZXRlIG9uIHB1YmxpYy53YXJyYW50eV9jbGFpbXMgdG8gYXV0aGVudGljYXRlZDsKCmRyb3AgcG9saWN5IGlmIGV4aXN0cyAiY2xhaW1zIGFkbWluIGFsbCIgb24gcHVibGljLndhcnJhbnR5X2NsYWltczsKY3JlYXRlIHBvbGljeSAiY2xhaW1zIGFkbWluIGFsbCIgb24gcHVibGljLndhcnJhbnR5X2NsYWltcwogIGZvciBhbGwgdG8gYXV0aGVudGljYXRlZCB1c2luZyAodHJ1ZSkgd2l0aCBjaGVjayAodHJ1ZSk7CgotLSBidXllciBraXJpbSBrbGFpbSBsZXdhdCBSUEMgc2FqYSAodGlkYWsgYmlzYSBiYWNhIHRhYmVsIGxhbmdzdW5nKS4KLS0gRm9ybSB3ZWIgdGlkYWsgcGVybmFoIG1lbWludGEgcGFzc3dvcmQgYWt1biwgaGFueWEgZW1haWwvdXNlcm5hbWUuCmNyZWF0ZSBvciByZXBsYWNlIGZ1bmN0aW9uIHB1YmxpYy5jbGFpbV9zdWJtaXQoCiAgcF9jbGFpbV9jb2RlIHRleHQsIHBfb3JkZXJfY29kZSB0ZXh0LCBwX3Byb2R1Y3QgdGV4dCwKICBwX2FjY291bnQgdGV4dCwgcF9kZXNjcmlwdGlvbiB0ZXh0LCBwX3Bob25lIHRleHQpCnJldHVybnMgdGFibGUgKGNsYWltX2NvZGUgdGV4dCwgc3RhdHVzIHRleHQpCmxhbmd1YWdlIHBscGdzcWwgc2VjdXJpdHkgZGVmaW5lciBzZXQgc2VhcmNoX3BhdGggPSBwdWJsaWMgYXMgJCQKI3ZhcmlhYmxlX2NvbmZsaWN0IHVzZV9jb2x1bW4KYmVnaW4KICBpZiBsZW5ndGgodHJpbShjb2FsZXNjZShwX2NsYWltX2NvZGUsJycpKSkgPCA2CiAgICAgb3IgbGVuZ3RoKHRyaW0oY29hbGVzY2UocF9vcmRlcl9jb2RlLCcnKSkpIDwgMwogICAgIG9yIGxlbmd0aCh0cmltKGNvYWxlc2NlKHBfcHJvZHVjdCwnJykpKSA8IDEKICAgICBvciBsZW5ndGgodHJpbShjb2FsZXNjZShwX2FjY291bnQsJycpKSkgPCAxCiAgICAgb3IgbGVuZ3RoKHRyaW0oY29hbGVzY2UocF9kZXNjcmlwdGlvbiwnJykpKSA8IDEKICAgICBvciBsZW5ndGgocmVnZXhwX3JlcGxhY2UoY29hbGVzY2UocF9waG9uZSwnJyksICdcRCcsICcnLCAnZycpKSA8IDkgdGhlbgogICAgcmFpc2UgZXhjZXB0aW9uICdkYXRhIGtsYWltIGJlbHVtIGxlbmdrYXAnOwogIGVuZCBpZjsKICBpbnNlcnQgaW50byBwdWJsaWMud2FycmFudHlfY2xhaW1zCiAgICAoY2xhaW1fY29kZSwgb3JkZXJfY29kZSwgcHJvZHVjdCwgYWNjb3VudCwgZGVzY3JpcHRpb24sIHBob25lKQogIHZhbHVlcwogICAgKHVwcGVyKHRyaW0ocF9jbGFpbV9jb2RlKSksIHVwcGVyKHRyaW0ocF9vcmRlcl9jb2RlKSksIHRyaW0ocF9wcm9kdWN0KSwKICAgICB0cmltKHBfYWNjb3VudCksIHRyaW0ocF9kZXNjcmlwdGlvbiksIHRyaW0ocF9waG9uZSkpCiAgb24gY29uZmxpY3QgKGNsYWltX2NvZGUpIGRvIG5vdGhpbmc7CiAgcmV0dXJuIHF1ZXJ5CiAgICBzZWxlY3QgYy5jbGFpbV9jb2RlLCBjLnN0YXR1cwogICAgZnJvbSBwdWJsaWMud2FycmFudHlfY2xhaW1zIGMKICAgIHdoZXJlIGMuY2xhaW1fY29kZSA9IHVwcGVyKHRyaW0ocF9jbGFpbV9jb2RlKSk7CmVuZCAkJDsKCi0tIGxhY2FrIHN0YXR1czogd2FqaWIga29kZSArIG5vbW9yIFdBIHlhbmcgc2FtYSBkZW5nYW4gd2FrdHUga2xhaW0uCi0tIEtvZGUgYmVuYXIgdGFwaSBXQSBzYWxhaCA9IHRpZGFrIGtldGVtdSAoaGFzaWwga29zb25nKS4KY3JlYXRlIG9yIHJlcGxhY2UgZnVuY3Rpb24gcHVibGljLmNsYWltX3RyYWNrKHBfY29kZSB0ZXh0LCBwX3Bob25lIHRleHQpCnJldHVybnMgdGFibGUgKGNsYWltX2NvZGUgdGV4dCwgb3JkZXJfY29kZSB0ZXh0LCBwcm9kdWN0IHRleHQsCiAgICAgICAgICAgICAgIHN0YXR1cyB0ZXh0LCBjcmVhdGVkX2F0IHRpbWVzdGFtcHR6KQpsYW5ndWFnZSBzcWwgc2VjdXJpdHkgZGVmaW5lciBzZXQgc2VhcmNoX3BhdGggPSBwdWJsaWMgYXMgJCQKICBzZWxlY3QgYy5jbGFpbV9jb2RlLCBjLm9yZGVyX2NvZGUsIGMucHJvZHVjdCwgYy5zdGF0dXMsIGMuY3JlYXRlZF9hdAogIGZyb20gcHVibGljLndhcnJhbnR5X2NsYWltcyBjCiAgd2hlcmUgKGMuY2xhaW1fY29kZSA9IHVwcGVyKHRyaW0ocF9jb2RlKSkKICAgICAgICAgb3IgYy5vcmRlcl9jb2RlID0gdXBwZXIodHJpbShwX2NvZGUpKSkKICAgIGFuZCBjLnBob25lID0gdHJpbShwX3Bob25lKQogIG9yZGVyIGJ5IGMuY3JlYXRlZF9hdCBkZXNjCiAgbGltaXQgMTsKJCQ7CgpyZXZva2UgYWxsIG9uIGZ1bmN0aW9uIHB1YmxpYy5jbGFpbV9zdWJtaXQodGV4dCwgdGV4dCwgdGV4dCwgdGV4dCwgdGV4dCwgdGV4dCkgZnJvbSBwdWJsaWM7CnJldm9rZSBhbGwgb24gZnVuY3Rpb24gcHVibGljLmNsYWltX3RyYWNrKHRleHQsIHRleHQpIGZyb20gcHVibGljOwpncmFudCBleGVjdXRlIG9uIGZ1bmN0aW9uIHB1YmxpYy5jbGFpbV9zdWJtaXQodGV4dCwgdGV4dCwgdGV4dCwgdGV4dCwgdGV4dCwgdGV4dCkgdG8gYW5vbiwgYXV0aGVudGljYXRlZDsKZ3JhbnQgZXhlY3V0ZSBvbiBmdW5jdGlvbiBwdWJsaWMuY2xhaW1fdHJhY2sodGV4dCwgdGV4dCkgdG8gYW5vbiwgYXV0aGVudGljYXRlZDsKCi0tIHNlbGVzYWkuIFJlZnJlc2ggd2ViLCBsb2dpbiBhZG1pbiwgY2VrIG1lbnUgZ2FyYW5zaS4K" download>supabase-setup.sql</a> lalu <b>Run</b>.<br>
+        <p class="small">1. Buka Supabase project <b>aleyara-store</b>, menu <b>SQL Editor</b>, paste isi file <a href="assets/supabase-setup.sql" download>supabase-setup.sql</a> lalu <b>Run</b>.<br>
         2. Menu <b>Authentication → Users → Add user</b>, buat email + password admin toko.<br>
         3. Publishable key Supabase-nya sudah terpasang di web ini, jadi langkah ini sudah beres.<br>
         Setelah itu katalog, rekapan, dan loyalty tersimpan online dan bisa diedit dari sini.</p>
-        <p class="small"><b>Update klaim garansi (sekali aja):</b> buka SQL Editor, paste isi file <a href="data:application/octet-stream;base64,LS0gPT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09Ci0tIGFsZXlhcmEgc3RvcmUg4oCUIHVwZGF0ZSBrbGFpbSBnYXJhbnNpIG9ubGluZQotLSBDYXJhIHBha2FpOiBTdXBhYmFzZSBwcm9qZWN0IGFsZXlhcmEtc3RvcmUgPiBTUUwgRWRpdG9yID4KLS0gcGFzdGUgc2VtdWEgaXNpIGZpbGUgaW5pID4gUnVuLiBTZWthbGkgYWphLCBhbWFuIGRpdWxhbmcuCi0tIFNldGVsYWggUnVuOiBrbGFpbSBkYXJpIGZvcm0gYnV5ZXIgdGVyc2ltcGFuIG9ubGluZSwgdGFtcGlsCi0tIGRpIG1lbnUgYWRtaW4gZ2FyYW5zaSwgc3RhdHVzIGJpc2EgZGl1YmFoIGFkbWluCi0tIChkaXRlcmltYSAvIGRpcHJvc2VzIC8gc2VsZXNhaSksIGRhbiBidXllciBiaXNhIGxhY2FrIHN0YXR1cwotLSBwYWthaSBrb2RlIGtsYWltL29yZGVyICsgbm9tb3IgV0EgeWFuZyBzYW1hIHdha3R1IGtsYWltLgotLSBEYXRhIGthdGFsb2csIHJla2FwYW4sIGRhbiBsb3lhbHR5IHRpZGFrIGJlcnViYWguCi0tID09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PQoKY3JlYXRlIGV4dGVuc2lvbiBpZiBub3QgZXhpc3RzIHBnY3J5cHRvOwoKY3JlYXRlIHRhYmxlIGlmIG5vdCBleGlzdHMgcHVibGljLndhcnJhbnR5X2NsYWltcyAoCiAgaWQgdXVpZCBwcmltYXJ5IGtleSBkZWZhdWx0IGdlbl9yYW5kb21fdXVpZCgpLAogIGNsYWltX2NvZGUgdGV4dCBub3QgbnVsbCB1bmlxdWUsCiAgb3JkZXJfY29kZSB0ZXh0IG5vdCBudWxsLAogIHByb2R1Y3QgdGV4dCBub3QgbnVsbCwKICBhY2NvdW50IHRleHQgbm90IG51bGwsCiAgZGVzY3JpcHRpb24gdGV4dCBub3QgbnVsbCwKICBwaG9uZSB0ZXh0IG5vdCBudWxsLAogIHN0YXR1cyB0ZXh0IG5vdCBudWxsIGRlZmF1bHQgJ2RpdGVyaW1hJwogICAgY2hlY2sgKHN0YXR1cyBpbiAoJ2RpdGVyaW1hJywnZGlwcm9zZXMnLCdzZWxlc2FpJykpLAogIGNyZWF0ZWRfYXQgdGltZXN0YW1wdHogbm90IG51bGwgZGVmYXVsdCBub3coKSwKICB1cGRhdGVkX2F0IHRpbWVzdGFtcHR6IG5vdCBudWxsIGRlZmF1bHQgbm93KCkKKTsKCmFsdGVyIHRhYmxlIHB1YmxpYy53YXJyYW50eV9jbGFpbXMgZW5hYmxlIHJvdyBsZXZlbCBzZWN1cml0eTsKCmdyYW50IHNlbGVjdCwgdXBkYXRlLCBkZWxldGUgb24gcHVibGljLndhcnJhbnR5X2NsYWltcyB0byBhdXRoZW50aWNhdGVkOwoKZHJvcCBwb2xpY3kgaWYgZXhpc3RzICJjbGFpbXMgYWRtaW4gYWxsIiBvbiBwdWJsaWMud2FycmFudHlfY2xhaW1zOwpjcmVhdGUgcG9saWN5ICJjbGFpbXMgYWRtaW4gYWxsIiBvbiBwdWJsaWMud2FycmFudHlfY2xhaW1zCiAgZm9yIGFsbCB0byBhdXRoZW50aWNhdGVkIHVzaW5nICh0cnVlKSB3aXRoIGNoZWNrICh0cnVlKTsKCi0tIGJ1eWVyIGtpcmltIGtsYWltIGxld2F0IFJQQyBzYWphICh0aWRhayBiaXNhIGJhY2EgdGFiZWwgbGFuZ3N1bmcpLgotLSBGb3JtIHdlYiB0aWRhayBwZXJuYWggbWVtaW50YSBwYXNzd29yZCBha3VuLCBoYW55YSBlbWFpbC91c2VybmFtZS4KY3JlYXRlIG9yIHJlcGxhY2UgZnVuY3Rpb24gcHVibGljLmNsYWltX3N1Ym1pdCgKICBwX2NsYWltX2NvZGUgdGV4dCwgcF9vcmRlcl9jb2RlIHRleHQsIHBfcHJvZHVjdCB0ZXh0LAogIHBfYWNjb3VudCB0ZXh0LCBwX2Rlc2NyaXB0aW9uIHRleHQsIHBfcGhvbmUgdGV4dCkKcmV0dXJucyB0YWJsZSAoY2xhaW1fY29kZSB0ZXh0LCBzdGF0dXMgdGV4dCkKbGFuZ3VhZ2UgcGxwZ3NxbCBzZWN1cml0eSBkZWZpbmVyIHNldCBzZWFyY2hfcGF0aCA9IHB1YmxpYyBhcyAkJAojdmFyaWFibGVfY29uZmxpY3QgdXNlX2NvbHVtbgpiZWdpbgogIGlmIGxlbmd0aCh0cmltKGNvYWxlc2NlKHBfY2xhaW1fY29kZSwnJykpKSA8IDYKICAgICBvciBsZW5ndGgodHJpbShjb2FsZXNjZShwX29yZGVyX2NvZGUsJycpKSkgPCAzCiAgICAgb3IgbGVuZ3RoKHRyaW0oY29hbGVzY2UocF9wcm9kdWN0LCcnKSkpIDwgMQogICAgIG9yIGxlbmd0aCh0cmltKGNvYWxlc2NlKHBfYWNjb3VudCwnJykpKSA8IDEKICAgICBvciBsZW5ndGgodHJpbShjb2FsZXNjZShwX2Rlc2NyaXB0aW9uLCcnKSkpIDwgMQogICAgIG9yIGxlbmd0aChyZWdleHBfcmVwbGFjZShjb2FsZXNjZShwX3Bob25lLCcnKSwgJ1xEJywgJycsICdnJykpIDwgOSB0aGVuCiAgICByYWlzZSBleGNlcHRpb24gJ2RhdGEga2xhaW0gYmVsdW0gbGVuZ2thcCc7CiAgZW5kIGlmOwogIGluc2VydCBpbnRvIHB1YmxpYy53YXJyYW50eV9jbGFpbXMKICAgIChjbGFpbV9jb2RlLCBvcmRlcl9jb2RlLCBwcm9kdWN0LCBhY2NvdW50LCBkZXNjcmlwdGlvbiwgcGhvbmUpCiAgdmFsdWVzCiAgICAodXBwZXIodHJpbShwX2NsYWltX2NvZGUpKSwgdXBwZXIodHJpbShwX29yZGVyX2NvZGUpKSwgdHJpbShwX3Byb2R1Y3QpLAogICAgIHRyaW0ocF9hY2NvdW50KSwgdHJpbShwX2Rlc2NyaXB0aW9uKSwgdHJpbShwX3Bob25lKSkKICBvbiBjb25mbGljdCAoY2xhaW1fY29kZSkgZG8gbm90aGluZzsKICByZXR1cm4gcXVlcnkKICAgIHNlbGVjdCBjLmNsYWltX2NvZGUsIGMuc3RhdHVzCiAgICBmcm9tIHB1YmxpYy53YXJyYW50eV9jbGFpbXMgYwogICAgd2hlcmUgYy5jbGFpbV9jb2RlID0gdXBwZXIodHJpbShwX2NsYWltX2NvZGUpKTsKZW5kICQkOwoKLS0gbGFjYWsgc3RhdHVzOiB3YWppYiBrb2RlICsgbm9tb3IgV0EgeWFuZyBzYW1hIGRlbmdhbiB3YWt0dSBrbGFpbS4KLS0gS29kZSBiZW5hciB0YXBpIFdBIHNhbGFoID0gdGlkYWsga2V0ZW11IChoYXNpbCBrb3NvbmcpLgpjcmVhdGUgb3IgcmVwbGFjZSBmdW5jdGlvbiBwdWJsaWMuY2xhaW1fdHJhY2socF9jb2RlIHRleHQsIHBfcGhvbmUgdGV4dCkKcmV0dXJucyB0YWJsZSAoY2xhaW1fY29kZSB0ZXh0LCBvcmRlcl9jb2RlIHRleHQsIHByb2R1Y3QgdGV4dCwKICAgICAgICAgICAgICAgc3RhdHVzIHRleHQsIGNyZWF0ZWRfYXQgdGltZXN0YW1wdHopCmxhbmd1YWdlIHNxbCBzZWN1cml0eSBkZWZpbmVyIHNldCBzZWFyY2hfcGF0aCA9IHB1YmxpYyBhcyAkJAogIHNlbGVjdCBjLmNsYWltX2NvZGUsIGMub3JkZXJfY29kZSwgYy5wcm9kdWN0LCBjLnN0YXR1cywgYy5jcmVhdGVkX2F0CiAgZnJvbSBwdWJsaWMud2FycmFudHlfY2xhaW1zIGMKICB3aGVyZSAoYy5jbGFpbV9jb2RlID0gdXBwZXIodHJpbShwX2NvZGUpKQogICAgICAgICBvciBjLm9yZGVyX2NvZGUgPSB1cHBlcih0cmltKHBfY29kZSkpKQogICAgYW5kIGMucGhvbmUgPSB0cmltKHBfcGhvbmUpCiAgb3JkZXIgYnkgYy5jcmVhdGVkX2F0IGRlc2MKICBsaW1pdCAxOwokJDsKCnJldm9rZSBhbGwgb24gZnVuY3Rpb24gcHVibGljLmNsYWltX3N1Ym1pdCh0ZXh0LCB0ZXh0LCB0ZXh0LCB0ZXh0LCB0ZXh0LCB0ZXh0KSBmcm9tIHB1YmxpYzsKcmV2b2tlIGFsbCBvbiBmdW5jdGlvbiBwdWJsaWMuY2xhaW1fdHJhY2sodGV4dCwgdGV4dCkgZnJvbSBwdWJsaWM7CmdyYW50IGV4ZWN1dGUgb24gZnVuY3Rpb24gcHVibGljLmNsYWltX3N1Ym1pdCh0ZXh0LCB0ZXh0LCB0ZXh0LCB0ZXh0LCB0ZXh0LCB0ZXh0KSB0byBhbm9uLCBhdXRoZW50aWNhdGVkOwpncmFudCBleGVjdXRlIG9uIGZ1bmN0aW9uIHB1YmxpYy5jbGFpbV90cmFjayh0ZXh0LCB0ZXh0KSB0byBhbm9uLCBhdXRoZW50aWNhdGVkOwoKLS0gc2VsZXNhaS4gUmVmcmVzaCB3ZWIsIGxvZ2luIGFkbWluLCBjZWsgbWVudSBnYXJhbnNpLgo=" download>supabase-update-garansi.sql</a> lalu <b>Run</b>. Setelah itu klaim buyer tersimpan online, tampil di menu admin garansi, dan buyer bisa lacak status pakai kode + nomor WA-nya. Sebelum update ini dijalankan, klaim tetap jalan lewat draft WhatsApp.</p>
+        <p class="small"><b>Update klaim garansi (sekali aja):</b> buka SQL Editor, paste isi file <a href="assets/supabase-update-garansi.sql" download>supabase-update-garansi.sql</a> lalu <b>Run</b>. Setelah itu klaim buyer tersimpan online, tampil di menu admin garansi, dan buyer bisa lacak status pakai kode + nomor WA-nya. Sebelum update ini dijalankan, klaim tetap jalan lewat draft WhatsApp.</p>
       </details>
     </div>
 
@@ -736,6 +1122,11 @@ footer button{background:none;border:none;color:var(--ink-soft);font-weight:900;
 
       <div data-apane="pengaturan" style="display:none">
         <div class="card">
+          <div class="field"><label>WhatsApp utama (checkout otomatis ke sini)</label><input id="setWaMain" placeholder="083124096392" inputmode="tel" autocomplete="off">
+            <span class="hint">semua checkout dari web masuk ke nomor ini ya kak</span></div>
+          <div class="field"><label>WhatsApp kedua (tombol Chat Admin 2)</label><input id="setWaSecond" placeholder="081226054879" inputmode="tel" autocomplete="off">
+            <span class="hint">cuma buat tanya-tanya, checkout tetap ke WA utama biar order nggak menyebar</span></div>
+          <div class="field"><label>link testimoni</label><input id="setTestiUrl" placeholder="https://bit.ly/testibycustku" inputmode="url" autocomplete="off"></div>
           <div class="field"><label>wording home saat buka</label><textarea id="setWordingOpen" rows="3"></textarea></div>
           <div class="field"><label>wording home saat tutup</label><textarea id="setWordingClose" rows="3"></textarea></div>
           <div class="field"><label>garansi &amp; aturan toko (tampil di menu garansi)</label><textarea id="setRules" rows="6" placeholder="wording garansi &amp; aturan toko dari kakak, tulis di sini ya"></textarea></div>
@@ -805,12 +1196,16 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
    aleyara store — web order Medium
    Katalog + rekapan + loyalty tersimpan di Supabase project
    aleyara-store. Publishable key aman ditaruh di web publik,
-   keamanan dijaga Row Level Security (data:application/octet-stream;base64,LS0gPT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09Ci0tIGFsZXlhcmEgc3RvcmUg4oCUIHNldHVwIGRhdGFiYXNlIChNZWRpdW0pCi0tIENhcmEgcGFrYWk6IFN1cGFiYXNlIHByb2plY3QgYWxleWFyYS1zdG9yZSA+IFNRTCBFZGl0b3IgPgotLSBwYXN0ZSBzZW11YSBpc2kgZmlsZSBpbmkgPiBSdW4uIFNla2FsaSBhamEsIGFtYW4gZGl1bGFuZy4KLS0gU2V0ZWxhaCBSdW46IEF1dGhlbnRpY2F0aW9uID4gVXNlcnMgPiBBZGQgdXNlciAoZW1haWwgKwotLSBwYXNzd29yZCBhZG1pbiB0b2tvKSwgbGFsdSBpc2kgcHVibGlzaGFibGUga2V5IGtlIFNCX0tFWQotLSBkaSBpbmRleC5odG1sLgotLSA9PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT0KCmNyZWF0ZSBleHRlbnNpb24gaWYgbm90IGV4aXN0cyBwZ2NyeXB0bzsKCi0tIC0tLS0tLS0tLS0ga2F0YWxvZyAtLS0tLS0tLS0tCmNyZWF0ZSB0YWJsZSBpZiBub3QgZXhpc3RzIHB1YmxpYy5wcm9kdWN0cyAoCiAgaWQgdXVpZCBwcmltYXJ5IGtleSBkZWZhdWx0IGdlbl9yYW5kb21fdXVpZCgpLAogIG5hbWUgdGV4dCBub3QgbnVsbCwKICBjYXRlZ29yeSB0ZXh0IG5vdCBudWxsIGRlZmF1bHQgJ0xhaW5ueWEnLAogIGNvbG9yIHRleHQgbm90IG51bGwgZGVmYXVsdCAnIzZmYTg0ZicsCiAgbm90ZSB0ZXh0IG5vdCBudWxsIGRlZmF1bHQgJycsCiAgZ3JvdXBzIGpzb25iIG5vdCBudWxsIGRlZmF1bHQgJ1tdJzo6anNvbmIsCiAgYWN0aXZlIGJvb2xlYW4gbm90IG51bGwgZGVmYXVsdCB0cnVlLAogIHNvcnRfb3JkZXIgaW50IG5vdCBudWxsIGRlZmF1bHQgMCwKICBjcmVhdGVkX2F0IHRpbWVzdGFtcHR6IG5vdCBudWxsIGRlZmF1bHQgbm93KCkKKTsKCi0tIC0tLS0tLS0tLS0gcmVrYXBhbiBvcmRlciAtLS0tLS0tLS0tCmNyZWF0ZSB0YWJsZSBpZiBub3QgZXhpc3RzIHB1YmxpYy5vcmRlcnMgKAogIGlkIHV1aWQgcHJpbWFyeSBrZXkgZGVmYXVsdCBnZW5fcmFuZG9tX3V1aWQoKSwKICBjb2RlIHRleHQgbm90IG51bGwsCiAgYnV5ZXJfbmFtZSB0ZXh0LAogIGJ1eWVyX3Bob25lIHRleHQsCiAgbm90ZSB0ZXh0LAogIGl0ZW1zIGpzb25iIG5vdCBudWxsIGRlZmF1bHQgJ1tdJzo6anNvbmIsCiAgdG90YWwgYmlnaW50IG5vdCBudWxsIGRlZmF1bHQgMCwKICBzdGF0dXMgdGV4dCBub3QgbnVsbCBkZWZhdWx0ICdCZWx1bSBiYXlhcicKICAgIGNoZWNrIChzdGF0dXMgaW4gKCdCZWx1bSBiYXlhcicsJ0RpYmF5YXInLCdCYXRhbCcpKSwKICBzdGFtcF9naXZlbiBib29sZWFuIG5vdCBudWxsIGRlZmF1bHQgZmFsc2UsCiAgY3JlYXRlZF9hdCB0aW1lc3RhbXB0eiBub3QgbnVsbCBkZWZhdWx0IG5vdygpCik7CgotLSAtLS0tLS0tLS0tIGxveWFsdHkgLS0tLS0tLS0tLQpjcmVhdGUgdGFibGUgaWYgbm90IGV4aXN0cyBwdWJsaWMubG95YWx0eV9tZW1iZXJzICgKICBpZCB1dWlkIHByaW1hcnkga2V5IGRlZmF1bHQgZ2VuX3JhbmRvbV91dWlkKCksCiAgbmFtZSB0ZXh0IG5vdCBudWxsLAogIHBob25lIHRleHQgbm90IG51bGwgdW5pcXVlLAogIHN0YW1wcyBpbnQgbm90IG51bGwgZGVmYXVsdCAwIGNoZWNrIChzdGFtcHMgPj0gMCBhbmQgc3RhbXBzIDw9IDgpLAogIGZpcnN0X3N0YW1wX2F0IHRpbWVzdGFtcHR6LAogIGNyZWF0ZWRfYXQgdGltZXN0YW1wdHogbm90IG51bGwgZGVmYXVsdCBub3coKQopOwoKLS0gLS0tLS0tLS0tLSBwZW5nYXR1cmFuICh3b3JkaW5nIG9wZW4vY2xvc2UsIGF0dXJhbiB0b2tvKSAtLS0tLS0tLS0tCmNyZWF0ZSB0YWJsZSBpZiBub3QgZXhpc3RzIHB1YmxpYy5zZXR0aW5ncyAoCiAga2V5IHRleHQgcHJpbWFyeSBrZXksCiAgdmFsdWUgdGV4dCBub3QgbnVsbCBkZWZhdWx0ICcnCik7CgppbnNlcnQgaW50byBwdWJsaWMuc2V0dGluZ3MgKGtleSwgdmFsdWUpIHZhbHVlcwogICgnd29yZGluZ19vcGVuJywgJ/CThLIg4peOIPCTiJIgYWxvbyBrYWsgLiAuIG5lZWQgYXBhPyDil40g8JOIgyDiirkgy5Yga2VkYWkgbXVuZ2lMIGluaSBidWthIHVudHVrbXUhIGxlbmdrYXAgZGFuIHRydXN0ZWQg4oq5IOGymCDikYUgdWRhaCBiYW55YWsgdGVzdGkgZ2FwZXJsdSByYWd1LCBtYXJpIG9yZGVyIOK4neK4nSDwk4e8JyksCiAgKCd3b3JkaW5nX2Nsb3NlJywgJ/CThLIg4peOIPCTiJIgYWxvbyBrYWsgLiAuIGtlZGFpIG11bmdpTCBpbmkgbGFnaSB0dXR1cCBzZWJlbnRhciB5YWEg4oq5IGJ1a2EgbGFnaSBqYW0gMDguMDAgV0lCLCBtYXJpIG9yZGVyIGJlc29rIOK4neK4nSDwk4e8JyksCiAgKCdydWxlcycsICdhdHVyYW4gdG9rbyBsYWdpIGRpc2lhcGthbiB5YSBrYWssIG5hbnRpIHRhbXBpbCBkaSBzaW5pLiBTZW1lbnRhcmEgaW5pIHRhbnlhIGFkbWluIGxld2F0IFdoYXRzQXBwIGJ1YXQgaW5mbyBnYXJhbnNpIGRhbiBrZXRlbnR1YW4gb3JkZXJueWEg8J+MuCcpLAogICgnZm9yY2Vfc3RhdHVzJywgJ2F1dG8nKQpvbiBjb25mbGljdCAoa2V5KSBkbyBub3RoaW5nOwoKLS0gLS0tLS0tLS0tLSBSb3cgTGV2ZWwgU2VjdXJpdHkgLS0tLS0tLS0tLQphbHRlciB0YWJsZSBwdWJsaWMucHJvZHVjdHMgZW5hYmxlIHJvdyBsZXZlbCBzZWN1cml0eTsKYWx0ZXIgdGFibGUgcHVibGljLm9yZGVycyBlbmFibGUgcm93IGxldmVsIHNlY3VyaXR5OwphbHRlciB0YWJsZSBwdWJsaWMubG95YWx0eV9tZW1iZXJzIGVuYWJsZSByb3cgbGV2ZWwgc2VjdXJpdHk7CmFsdGVyIHRhYmxlIHB1YmxpYy5zZXR0aW5ncyBlbmFibGUgcm93IGxldmVsIHNlY3VyaXR5OwoKZ3JhbnQgc2VsZWN0IG9uIHB1YmxpYy5wcm9kdWN0cyB0byBhbm9uLCBhdXRoZW50aWNhdGVkOwpncmFudCBpbnNlcnQsIHVwZGF0ZSwgZGVsZXRlIG9uIHB1YmxpYy5wcm9kdWN0cyB0byBhdXRoZW50aWNhdGVkOwpncmFudCBpbnNlcnQgb24gcHVibGljLm9yZGVycyB0byBhbm9uLCBhdXRoZW50aWNhdGVkOwpncmFudCBzZWxlY3QsIHVwZGF0ZSwgZGVsZXRlIG9uIHB1YmxpYy5vcmRlcnMgdG8gYXV0aGVudGljYXRlZDsKZ3JhbnQgc2VsZWN0LCBpbnNlcnQsIHVwZGF0ZSwgZGVsZXRlIG9uIHB1YmxpYy5sb3lhbHR5X21lbWJlcnMgdG8gYXV0aGVudGljYXRlZDsKZ3JhbnQgc2VsZWN0IG9uIHB1YmxpYy5zZXR0aW5ncyB0byBhbm9uLCBhdXRoZW50aWNhdGVkOwpncmFudCBpbnNlcnQsIHVwZGF0ZSwgZGVsZXRlIG9uIHB1YmxpYy5zZXR0aW5ncyB0byBhdXRoZW50aWNhdGVkOwoKZHJvcCBwb2xpY3kgaWYgZXhpc3RzICJwcm9kdWN0cyBwdWJsaWMgcmVhZCIgb24gcHVibGljLnByb2R1Y3RzOwpjcmVhdGUgcG9saWN5ICJwcm9kdWN0cyBwdWJsaWMgcmVhZCIgb24gcHVibGljLnByb2R1Y3RzCiAgZm9yIHNlbGVjdCB0byBhbm9uLCBhdXRoZW50aWNhdGVkIHVzaW5nICh0cnVlKTsKZHJvcCBwb2xpY3kgaWYgZXhpc3RzICJwcm9kdWN0cyBhZG1pbiB3cml0ZSIgb24gcHVibGljLnByb2R1Y3RzOwpjcmVhdGUgcG9saWN5ICJwcm9kdWN0cyBhZG1pbiB3cml0ZSIgb24gcHVibGljLnByb2R1Y3RzCiAgZm9yIGFsbCB0byBhdXRoZW50aWNhdGVkIHVzaW5nICh0cnVlKSB3aXRoIGNoZWNrICh0cnVlKTsKCmRyb3AgcG9saWN5IGlmIGV4aXN0cyAib3JkZXJzIHB1YmxpYyBpbnNlcnQiIG9uIHB1YmxpYy5vcmRlcnM7CmNyZWF0ZSBwb2xpY3kgIm9yZGVycyBwdWJsaWMgaW5zZXJ0IiBvbiBwdWJsaWMub3JkZXJzCiAgZm9yIGluc2VydCB0byBhbm9uLCBhdXRoZW50aWNhdGVkIHdpdGggY2hlY2sgKHN0YXR1cyA9ICdCZWx1bSBiYXlhcicpOwpkcm9wIHBvbGljeSBpZiBleGlzdHMgIm9yZGVycyBhZG1pbiByZWFkIiBvbiBwdWJsaWMub3JkZXJzOwpjcmVhdGUgcG9saWN5ICJvcmRlcnMgYWRtaW4gcmVhZCIgb24gcHVibGljLm9yZGVycwogIGZvciBzZWxlY3QgdG8gYXV0aGVudGljYXRlZCB1c2luZyAodHJ1ZSk7CmRyb3AgcG9saWN5IGlmIGV4aXN0cyAib3JkZXJzIGFkbWluIHVwZGF0ZSIgb24gcHVibGljLm9yZGVyczsKY3JlYXRlIHBvbGljeSAib3JkZXJzIGFkbWluIHVwZGF0ZSIgb24gcHVibGljLm9yZGVycwogIGZvciB1cGRhdGUgdG8gYXV0aGVudGljYXRlZCB1c2luZyAodHJ1ZSkgd2l0aCBjaGVjayAodHJ1ZSk7CmRyb3AgcG9saWN5IGlmIGV4aXN0cyAib3JkZXJzIGFkbWluIGRlbGV0ZSIgb24gcHVibGljLm9yZGVyczsKY3JlYXRlIHBvbGljeSAib3JkZXJzIGFkbWluIGRlbGV0ZSIgb24gcHVibGljLm9yZGVycwogIGZvciBkZWxldGUgdG8gYXV0aGVudGljYXRlZCB1c2luZyAodHJ1ZSk7Cgpkcm9wIHBvbGljeSBpZiBleGlzdHMgImxveWFsdHkgYWRtaW4gYWxsIiBvbiBwdWJsaWMubG95YWx0eV9tZW1iZXJzOwpjcmVhdGUgcG9saWN5ICJsb3lhbHR5IGFkbWluIGFsbCIgb24gcHVibGljLmxveWFsdHlfbWVtYmVycwogIGZvciBhbGwgdG8gYXV0aGVudGljYXRlZCB1c2luZyAodHJ1ZSkgd2l0aCBjaGVjayAodHJ1ZSk7Cgpkcm9wIHBvbGljeSBpZiBleGlzdHMgInNldHRpbmdzIHB1YmxpYyByZWFkIiBvbiBwdWJsaWMuc2V0dGluZ3M7CmNyZWF0ZSBwb2xpY3kgInNldHRpbmdzIHB1YmxpYyByZWFkIiBvbiBwdWJsaWMuc2V0dGluZ3MKICBmb3Igc2VsZWN0IHRvIGFub24sIGF1dGhlbnRpY2F0ZWQgdXNpbmcgKHRydWUpOwpkcm9wIHBvbGljeSBpZiBleGlzdHMgInNldHRpbmdzIGFkbWluIHdyaXRlIiBvbiBwdWJsaWMuc2V0dGluZ3M7CmNyZWF0ZSBwb2xpY3kgInNldHRpbmdzIGFkbWluIHdyaXRlIiBvbiBwdWJsaWMuc2V0dGluZ3MKICBmb3IgYWxsIHRvIGF1dGhlbnRpY2F0ZWQgdXNpbmcgKHRydWUpIHdpdGggY2hlY2sgKHRydWUpOwoKLS0gLS0tLS0tLS0tLSBmdW5nc2kgbG95YWx0eSAoYnV5ZXIgYWtzZXMgbGV3YXQgUlBDIHNhamEpIC0tLS0tLS0tLS0KLS0gI3ZhcmlhYmxlX2NvbmZsaWN0IHVzZV9jb2x1bW4gd2FqaWIgYWRhOiBuYW1hIGtvbG9tIGhhc2lsCi0tIChuYW1lL3Bob25lL3N0YW1wcy9maXJzdF9zdGFtcF9hdCkgc2FtYSBkZW5nYW4gbmFtYSBrb2xvbSB0YWJlbCwKLS0gdGFucGEgYmFyaXMgaW5pIFBvc3RncmVzIGVycm9yOiBjb2x1bW4gcmVmZXJlbmNlICJwaG9uZSIgaXMgYW1iaWd1b3VzLgpjcmVhdGUgb3IgcmVwbGFjZSBmdW5jdGlvbiBwdWJsaWMubG95YWx0eV9yZWdpc3RlcihwX25hbWUgdGV4dCwgcF9waG9uZSB0ZXh0KQpyZXR1cm5zIHRhYmxlIChuYW1lIHRleHQsIHBob25lIHRleHQsIHN0YW1wcyBpbnQsIGZpcnN0X3N0YW1wX2F0IHRpbWVzdGFtcHR6KQpsYW5ndWFnZSBwbHBnc3FsIHNlY3VyaXR5IGRlZmluZXIgc2V0IHNlYXJjaF9wYXRoID0gcHVibGljIGFzICQkCiN2YXJpYWJsZV9jb25mbGljdCB1c2VfY29sdW1uCmJlZ2luCiAgaW5zZXJ0IGludG8gcHVibGljLmxveWFsdHlfbWVtYmVycyAobmFtZSwgcGhvbmUpCiAgdmFsdWVzICh0cmltKHBfbmFtZSksIHRyaW0ocF9waG9uZSkpCiAgb24gY29uZmxpY3QgKHBob25lKSBkbyBub3RoaW5nOwogIHJldHVybiBxdWVyeQogICAgc2VsZWN0IG0ubmFtZSwgbS5waG9uZSwgbS5zdGFtcHMsIG0uZmlyc3Rfc3RhbXBfYXQKICAgIGZyb20gcHVibGljLmxveWFsdHlfbWVtYmVycyBtIHdoZXJlIG0ucGhvbmUgPSB0cmltKHBfcGhvbmUpOwplbmQgJCQ7CgpjcmVhdGUgb3IgcmVwbGFjZSBmdW5jdGlvbiBwdWJsaWMubG95YWx0eV9sb29rdXAocF9waG9uZSB0ZXh0KQpyZXR1cm5zIHRhYmxlIChuYW1lIHRleHQsIHBob25lIHRleHQsIHN0YW1wcyBpbnQsIGZpcnN0X3N0YW1wX2F0IHRpbWVzdGFtcHR6KQpsYW5ndWFnZSBzcWwgc2VjdXJpdHkgZGVmaW5lciBzZXQgc2VhcmNoX3BhdGggPSBwdWJsaWMgYXMgJCQKICBzZWxlY3QgbS5uYW1lLCBtLnBob25lLCBtLnN0YW1wcywgbS5maXJzdF9zdGFtcF9hdAogIGZyb20gcHVibGljLmxveWFsdHlfbWVtYmVycyBtIHdoZXJlIG0ucGhvbmUgPSB0cmltKHBfcGhvbmUpOwokJDsKCi0tIHRhbWJhaCAxIHN0YW1wOiBoYW55YSBhZG1pbiBsb2dpbiB5YW5nIGJvbGVoIChkaXBhbmdnaWwgc2FhdAotLSBvcmRlciBkaXRhbmRhaSBEaWJheWFyIGRhbiB0b3RhbCA+PSBScDIwLjAwMCkKY3JlYXRlIG9yIHJlcGxhY2UgZnVuY3Rpb24gcHVibGljLmxveWFsdHlfYWRkX3N0YW1wKHBfcGhvbmUgdGV4dCkKcmV0dXJucyB0YWJsZSAobmFtZSB0ZXh0LCBwaG9uZSB0ZXh0LCBzdGFtcHMgaW50LCBmaXJzdF9zdGFtcF9hdCB0aW1lc3RhbXB0eikKbGFuZ3VhZ2UgcGxwZ3NxbCBzZWN1cml0eSBkZWZpbmVyIHNldCBzZWFyY2hfcGF0aCA9IHB1YmxpYyBhcyAkJAojdmFyaWFibGVfY29uZmxpY3QgdXNlX2NvbHVtbgpiZWdpbgogIGlmIGF1dGgucm9sZSgpIDw+ICdhdXRoZW50aWNhdGVkJyB0aGVuCiAgICByYWlzZSBleGNlcHRpb24gJ2hhbnlhIGFkbWluIHlhbmcgYmlzYSBtZW5hbWJhaCBzdGFtcCc7CiAgZW5kIGlmOwogIHVwZGF0ZSBwdWJsaWMubG95YWx0eV9tZW1iZXJzIG0KICBzZXQgc3RhbXBzID0gbGVhc3QoOCwgbS5zdGFtcHMgKyAxKSwKICAgICAgZmlyc3Rfc3RhbXBfYXQgPSBjb2FsZXNjZShtLmZpcnN0X3N0YW1wX2F0LCBub3coKSkKICB3aGVyZSBtLnBob25lID0gdHJpbShwX3Bob25lKTsKICByZXR1cm4gcXVlcnkKICAgIHNlbGVjdCBtLm5hbWUsIG0ucGhvbmUsIG0uc3RhbXBzLCBtLmZpcnN0X3N0YW1wX2F0CiAgICBmcm9tIHB1YmxpYy5sb3lhbHR5X21lbWJlcnMgbSB3aGVyZSBtLnBob25lID0gdHJpbShwX3Bob25lKTsKZW5kICQkOwoKcmV2b2tlIGFsbCBvbiBmdW5jdGlvbiBwdWJsaWMubG95YWx0eV9yZWdpc3Rlcih0ZXh0LCB0ZXh0KSBmcm9tIHB1YmxpYzsKcmV2b2tlIGFsbCBvbiBmdW5jdGlvbiBwdWJsaWMubG95YWx0eV9sb29rdXAodGV4dCkgZnJvbSBwdWJsaWM7CnJldm9rZSBhbGwgb24gZnVuY3Rpb24gcHVibGljLmxveWFsdHlfYWRkX3N0YW1wKHRleHQpIGZyb20gcHVibGljOwpncmFudCBleGVjdXRlIG9uIGZ1bmN0aW9uIHB1YmxpYy5sb3lhbHR5X3JlZ2lzdGVyKHRleHQsIHRleHQpIHRvIGFub24sIGF1dGhlbnRpY2F0ZWQ7CmdyYW50IGV4ZWN1dGUgb24gZnVuY3Rpb24gcHVibGljLmxveWFsdHlfbG9va3VwKHRleHQpIHRvIGFub24sIGF1dGhlbnRpY2F0ZWQ7CmdyYW50IGV4ZWN1dGUgb24gZnVuY3Rpb24gcHVibGljLmxveWFsdHlfYWRkX3N0YW1wKHRleHQpIHRvIGF1dGhlbnRpY2F0ZWQ7CgotLSBzZWxlc2FpLiBMYW5qdXQ6IGJ1YXQgdXNlciBhZG1pbiBkaSBBdXRoZW50aWNhdGlvbiwgbGFsdQotLSBpc2kgcHVibGlzaGFibGUga2V5IGtlIFNCX0tFWSBkaSBpbmRleC5odG1sIGRhbiB1cGxvYWQgdWxhbmcuCi0tID09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PQotLSBhbGV5YXJhIHN0b3JlIOKAlCB1cGRhdGUga2xhaW0gZ2FyYW5zaSBvbmxpbmUKLS0gQ2FyYSBwYWthaTogU3VwYWJhc2UgcHJvamVjdCBhbGV5YXJhLXN0b3JlID4gU1FMIEVkaXRvciA+Ci0tIHBhc3RlIHNlbXVhIGlzaSBmaWxlIGluaSA+IFJ1bi4gU2VrYWxpIGFqYSwgYW1hbiBkaXVsYW5nLgotLSBTZXRlbGFoIFJ1bjoga2xhaW0gZGFyaSBmb3JtIGJ1eWVyIHRlcnNpbXBhbiBvbmxpbmUsIHRhbXBpbAotLSBkaSBtZW51IGFkbWluIGdhcmFuc2ksIHN0YXR1cyBiaXNhIGRpdWJhaCBhZG1pbgotLSAoZGl0ZXJpbWEgLyBkaXByb3NlcyAvIHNlbGVzYWkpLCBkYW4gYnV5ZXIgYmlzYSBsYWNhayBzdGF0dXMKLS0gcGFrYWkga29kZSBrbGFpbS9vcmRlciArIG5vbW9yIFdBIHlhbmcgc2FtYSB3YWt0dSBrbGFpbS4KLS0gRGF0YSBrYXRhbG9nLCByZWthcGFuLCBkYW4gbG95YWx0eSB0aWRhayBiZXJ1YmFoLgotLSA9PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT0KCmNyZWF0ZSBleHRlbnNpb24gaWYgbm90IGV4aXN0cyBwZ2NyeXB0bzsKCmNyZWF0ZSB0YWJsZSBpZiBub3QgZXhpc3RzIHB1YmxpYy53YXJyYW50eV9jbGFpbXMgKAogIGlkIHV1aWQgcHJpbWFyeSBrZXkgZGVmYXVsdCBnZW5fcmFuZG9tX3V1aWQoKSwKICBjbGFpbV9jb2RlIHRleHQgbm90IG51bGwgdW5pcXVlLAogIG9yZGVyX2NvZGUgdGV4dCBub3QgbnVsbCwKICBwcm9kdWN0IHRleHQgbm90IG51bGwsCiAgYWNjb3VudCB0ZXh0IG5vdCBudWxsLAogIGRlc2NyaXB0aW9uIHRleHQgbm90IG51bGwsCiAgcGhvbmUgdGV4dCBub3QgbnVsbCwKICBzdGF0dXMgdGV4dCBub3QgbnVsbCBkZWZhdWx0ICdkaXRlcmltYScKICAgIGNoZWNrIChzdGF0dXMgaW4gKCdkaXRlcmltYScsJ2RpcHJvc2VzJywnc2VsZXNhaScpKSwKICBjcmVhdGVkX2F0IHRpbWVzdGFtcHR6IG5vdCBudWxsIGRlZmF1bHQgbm93KCksCiAgdXBkYXRlZF9hdCB0aW1lc3RhbXB0eiBub3QgbnVsbCBkZWZhdWx0IG5vdygpCik7CgphbHRlciB0YWJsZSBwdWJsaWMud2FycmFudHlfY2xhaW1zIGVuYWJsZSByb3cgbGV2ZWwgc2VjdXJpdHk7CgpncmFudCBzZWxlY3QsIHVwZGF0ZSwgZGVsZXRlIG9uIHB1YmxpYy53YXJyYW50eV9jbGFpbXMgdG8gYXV0aGVudGljYXRlZDsKCmRyb3AgcG9saWN5IGlmIGV4aXN0cyAiY2xhaW1zIGFkbWluIGFsbCIgb24gcHVibGljLndhcnJhbnR5X2NsYWltczsKY3JlYXRlIHBvbGljeSAiY2xhaW1zIGFkbWluIGFsbCIgb24gcHVibGljLndhcnJhbnR5X2NsYWltcwogIGZvciBhbGwgdG8gYXV0aGVudGljYXRlZCB1c2luZyAodHJ1ZSkgd2l0aCBjaGVjayAodHJ1ZSk7CgotLSBidXllciBraXJpbSBrbGFpbSBsZXdhdCBSUEMgc2FqYSAodGlkYWsgYmlzYSBiYWNhIHRhYmVsIGxhbmdzdW5nKS4KLS0gRm9ybSB3ZWIgdGlkYWsgcGVybmFoIG1lbWludGEgcGFzc3dvcmQgYWt1biwgaGFueWEgZW1haWwvdXNlcm5hbWUuCmNyZWF0ZSBvciByZXBsYWNlIGZ1bmN0aW9uIHB1YmxpYy5jbGFpbV9zdWJtaXQoCiAgcF9jbGFpbV9jb2RlIHRleHQsIHBfb3JkZXJfY29kZSB0ZXh0LCBwX3Byb2R1Y3QgdGV4dCwKICBwX2FjY291bnQgdGV4dCwgcF9kZXNjcmlwdGlvbiB0ZXh0LCBwX3Bob25lIHRleHQpCnJldHVybnMgdGFibGUgKGNsYWltX2NvZGUgdGV4dCwgc3RhdHVzIHRleHQpCmxhbmd1YWdlIHBscGdzcWwgc2VjdXJpdHkgZGVmaW5lciBzZXQgc2VhcmNoX3BhdGggPSBwdWJsaWMgYXMgJCQKI3ZhcmlhYmxlX2NvbmZsaWN0IHVzZV9jb2x1bW4KYmVnaW4KICBpZiBsZW5ndGgodHJpbShjb2FsZXNjZShwX2NsYWltX2NvZGUsJycpKSkgPCA2CiAgICAgb3IgbGVuZ3RoKHRyaW0oY29hbGVzY2UocF9vcmRlcl9jb2RlLCcnKSkpIDwgMwogICAgIG9yIGxlbmd0aCh0cmltKGNvYWxlc2NlKHBfcHJvZHVjdCwnJykpKSA8IDEKICAgICBvciBsZW5ndGgodHJpbShjb2FsZXNjZShwX2FjY291bnQsJycpKSkgPCAxCiAgICAgb3IgbGVuZ3RoKHRyaW0oY29hbGVzY2UocF9kZXNjcmlwdGlvbiwnJykpKSA8IDEKICAgICBvciBsZW5ndGgocmVnZXhwX3JlcGxhY2UoY29hbGVzY2UocF9waG9uZSwnJyksICdcRCcsICcnLCAnZycpKSA8IDkgdGhlbgogICAgcmFpc2UgZXhjZXB0aW9uICdkYXRhIGtsYWltIGJlbHVtIGxlbmdrYXAnOwogIGVuZCBpZjsKICBpbnNlcnQgaW50byBwdWJsaWMud2FycmFudHlfY2xhaW1zCiAgICAoY2xhaW1fY29kZSwgb3JkZXJfY29kZSwgcHJvZHVjdCwgYWNjb3VudCwgZGVzY3JpcHRpb24sIHBob25lKQogIHZhbHVlcwogICAgKHVwcGVyKHRyaW0ocF9jbGFpbV9jb2RlKSksIHVwcGVyKHRyaW0ocF9vcmRlcl9jb2RlKSksIHRyaW0ocF9wcm9kdWN0KSwKICAgICB0cmltKHBfYWNjb3VudCksIHRyaW0ocF9kZXNjcmlwdGlvbiksIHRyaW0ocF9waG9uZSkpCiAgb24gY29uZmxpY3QgKGNsYWltX2NvZGUpIGRvIG5vdGhpbmc7CiAgcmV0dXJuIHF1ZXJ5CiAgICBzZWxlY3QgYy5jbGFpbV9jb2RlLCBjLnN0YXR1cwogICAgZnJvbSBwdWJsaWMud2FycmFudHlfY2xhaW1zIGMKICAgIHdoZXJlIGMuY2xhaW1fY29kZSA9IHVwcGVyKHRyaW0ocF9jbGFpbV9jb2RlKSk7CmVuZCAkJDsKCi0tIGxhY2FrIHN0YXR1czogd2FqaWIga29kZSArIG5vbW9yIFdBIHlhbmcgc2FtYSBkZW5nYW4gd2FrdHUga2xhaW0uCi0tIEtvZGUgYmVuYXIgdGFwaSBXQSBzYWxhaCA9IHRpZGFrIGtldGVtdSAoaGFzaWwga29zb25nKS4KY3JlYXRlIG9yIHJlcGxhY2UgZnVuY3Rpb24gcHVibGljLmNsYWltX3RyYWNrKHBfY29kZSB0ZXh0LCBwX3Bob25lIHRleHQpCnJldHVybnMgdGFibGUgKGNsYWltX2NvZGUgdGV4dCwgb3JkZXJfY29kZSB0ZXh0LCBwcm9kdWN0IHRleHQsCiAgICAgICAgICAgICAgIHN0YXR1cyB0ZXh0LCBjcmVhdGVkX2F0IHRpbWVzdGFtcHR6KQpsYW5ndWFnZSBzcWwgc2VjdXJpdHkgZGVmaW5lciBzZXQgc2VhcmNoX3BhdGggPSBwdWJsaWMgYXMgJCQKICBzZWxlY3QgYy5jbGFpbV9jb2RlLCBjLm9yZGVyX2NvZGUsIGMucHJvZHVjdCwgYy5zdGF0dXMsIGMuY3JlYXRlZF9hdAogIGZyb20gcHVibGljLndhcnJhbnR5X2NsYWltcyBjCiAgd2hlcmUgKGMuY2xhaW1fY29kZSA9IHVwcGVyKHRyaW0ocF9jb2RlKSkKICAgICAgICAgb3IgYy5vcmRlcl9jb2RlID0gdXBwZXIodHJpbShwX2NvZGUpKSkKICAgIGFuZCBjLnBob25lID0gdHJpbShwX3Bob25lKQogIG9yZGVyIGJ5IGMuY3JlYXRlZF9hdCBkZXNjCiAgbGltaXQgMTsKJCQ7CgpyZXZva2UgYWxsIG9uIGZ1bmN0aW9uIHB1YmxpYy5jbGFpbV9zdWJtaXQodGV4dCwgdGV4dCwgdGV4dCwgdGV4dCwgdGV4dCwgdGV4dCkgZnJvbSBwdWJsaWM7CnJldm9rZSBhbGwgb24gZnVuY3Rpb24gcHVibGljLmNsYWltX3RyYWNrKHRleHQsIHRleHQpIGZyb20gcHVibGljOwpncmFudCBleGVjdXRlIG9uIGZ1bmN0aW9uIHB1YmxpYy5jbGFpbV9zdWJtaXQodGV4dCwgdGV4dCwgdGV4dCwgdGV4dCwgdGV4dCwgdGV4dCkgdG8gYW5vbiwgYXV0aGVudGljYXRlZDsKZ3JhbnQgZXhlY3V0ZSBvbiBmdW5jdGlvbiBwdWJsaWMuY2xhaW1fdHJhY2sodGV4dCwgdGV4dCkgdG8gYW5vbiwgYXV0aGVudGljYXRlZDsKCi0tIHNlbGVzYWkuIFJlZnJlc2ggd2ViLCBsb2dpbiBhZG1pbiwgY2VrIG1lbnUgZ2FyYW5zaS4K).
+   keamanan dijaga Row Level Security (assets/supabase-setup.sql).
    Selama SB_KEY masih placeholder, web tetap jalan: katalog
    bawaan tampil, checkout WhatsApp jalan, admin/loyalty online
    menunggu setup selesai.
    ============================================================ */
-var WA_NUMBER = "6281226054879";
+/* WA utama = tujuan checkout otomatis. WA kedua = tombol Chat Admin 2
+   (tanya-tanya saja). Keduanya + link testi bisa diganti admin dari
+   panel pengaturan (settings Supabase: wa_main, wa_second, testi_url). */
+var WA_MAIN_DEFAULT = "6283124096392";   /* 083124096392 */
+var WA_SECOND_DEFAULT = "6281226054879"; /* 081226054879 */
 var SB_URL = "https://iickgvefgslshiyehttt.supabase.co";
 var SB_KEY = "sb_publishable_yFZyz3U8DzwvJcHzRgvA-Q_qCjq7oiS"; /* publishable key Supabase aleyara-store */
 var SB_READY = SB_KEY.indexOf("ISI_") !== 0 && SB_KEY.length > 20;
@@ -821,7 +1216,10 @@ var DEFAULT_SETTINGS = {
   wording_open: "◎ ◍ ⊹ ˖ aloo kak.. need apa? ✿ kedai mungiL ini buka untukmu! lengkap dan trusted ⊹ ⑅ udah banyak testi gaperlu ragu, mari order ♡",
   wording_close: "◎ ◍ ⊹ ˖ aloo kak.. kedai mungiL ini lagi tutup sebentar yaa ✿ buka lagi jam 08.00 WIB, mari order besok ♡",
   rules: "wording garansi & aturan toko lagi disiapkan ya kak, nanti tampil di sini. Sementara ini tanya admin lewat WhatsApp buat info garansi dan ketentuan ordernya 🌸",
-  force_status: "auto"
+  force_status: "auto",
+  wa_main: WA_MAIN_DEFAULT,
+  wa_second: WA_SECOND_DEFAULT,
+  testi_url: "https://bit.ly/testibycustku"
 };
 var settings = Object.assign({}, DEFAULT_SETTINGS);
 
@@ -3555,7 +3953,28 @@ function $(id){ return document.getElementById(id); }
 function esc(s){ return String(s == null ? "" : s).replace(/[&<>"']/g, function(c){
   return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
 function rp(n){ return "Rp" + Number(n || 0).toLocaleString("id-ID"); }
-function waLink(text){ return "https://wa.me/" + WA_NUMBER + "?text=" + encodeURIComponent(text); }
+function waIntl(raw, fallback){
+  var d = String(raw || "").replace(/\D/g, "");
+  if(d.indexOf("0") === 0) d = "62" + d.slice(1);
+  else if(d.indexOf("8") === 0) d = "62" + d;
+  return (d.length >= 10 && d.length <= 15) ? d : fallback;
+}
+function waMain(){ return waIntl(settings.wa_main, WA_MAIN_DEFAULT); }
+function waSecond(){ return waIntl(settings.wa_second, WA_SECOND_DEFAULT); }
+function waLink(text){ return "https://wa.me/" + waMain() + "?text=" + encodeURIComponent(text); }
+function waLinkSecond(text){ return "https://wa.me/" + waSecond() + "?text=" + encodeURIComponent(text); }
+function testiUrl(){
+  var u = String(settings.testi_url || "").trim();
+  return /^https?:\/\//i.test(u) ? u : DEFAULT_SETTINGS.testi_url;
+}
+function applyContactSettings(){
+  document.querySelectorAll("[data-testi-link]").forEach(function(a){ a.href = testiUrl(); });
+  document.querySelectorAll("[data-wa-second]").forEach(function(a){
+    a.href = waLinkSecond("halo kak, aku mau tanya-tanya dulu soal app premium di aleyara store yaa 🌸");
+  });
+  if($("waAskBtn")) $("waAskBtn").href = waLink("halo kak, aku mau tanya stok app premium di aleyara store yaa 🌸");
+  if($("waGaransiBtn")) $("waGaransiBtn").href = waLink("halo kak, aku mau tanya info garansi & aturan order di aleyara store yaa 🌸");
+}
 var toastTimer = null;
 function toast(text){
   var t = $("toast"); t.textContent = text; t.classList.add("show");
@@ -3626,7 +4045,12 @@ function renderOpenStatus(){
   $("homeWording").textContent = open
     ? cleanWording(settings.wording_open, DEFAULT_SETTINGS.wording_open)
     : cleanWording(settings.wording_close, DEFAULT_SETTINGS.wording_close);
-  $("rulesText").textContent = cleanWording(settings.rules, DEFAULT_SETTINGS.rules);
+  var rules = cleanWording(settings.rules, DEFAULT_SETTINGS.rules);
+  $("rulesText").textContent = rules;
+  var isPlaceholder = !String(settings.rules || "").trim() ||
+    rules.indexOf("lagi disiapkan") !== -1;
+  if($("rulesCard")) $("rulesCard").style.display = isPlaceholder ? "none" : "";
+  applyContactSettings();
 }
 
 /* ---------- katalog ---------- */
@@ -3940,6 +4364,22 @@ function genOrderCode(){
 var checkoutBusy = false;
 $("checkoutBtn").addEventListener("click", function(){
   if(checkoutBusy || !Object.keys(cart).length) return;
+  var name0 = $("buyerName").value.trim();
+  var phone0 = normPhone($("buyerPhone").value);
+  var device0 = $("buyerDevice").value.trim();
+  var location0 = $("buyerLocation").value.trim();
+  var invalid = null;
+  if(name0.length < 2) invalid = ["buyerName", "isi Nama / username X dulu ya kak 🌸"];
+  else if(!/^08\d{8,12}$/.test(phone0)) invalid = ["buyerPhone", "nomor WhatsApp-nya belum bener kak, contoh 08xxxxxxxxxx ya"];
+  else if(device0.length < 2) invalid = ["buyerDevice", "isi merk device-nya dulu ya kak, mis. Samsung / iPhone"];
+  else if(location0.length < 2) invalid = ["buyerLocation", "isi lokasinya dulu ya kak, mis. Jakarta Selatan"];
+  if(invalid){
+    showMsg("checkoutMsg", invalid[1], false);
+    $(invalid[0]).focus();
+    toast(invalid[1]);
+    return;
+  }
+  showMsg("checkoutMsg", "", true);
   checkoutBusy = true;
   var btn = $("checkoutBtn");
   var label = btn.textContent;
@@ -3947,8 +4387,10 @@ $("checkoutBtn").addEventListener("click", function(){
   var win = null;
   try{ win = window.open("about:blank", "_blank"); }catch(err){}
   var code = genOrderCode();
-  var name = $("buyerName").value.trim();
-  var phone = normPhone($("buyerPhone").value);
+  var name = name0;
+  var phone = phone0;
+  var device = device0;
+  var location = location0;
   var note = $("buyerNote").value.trim();
   var items = Object.keys(cart).map(function(k){
     var it = cart[k];
@@ -3956,19 +4398,23 @@ $("checkoutBtn").addEventListener("click", function(){
   });
   var total = cartTotal();
   var lines = ["halo kak, aku mau order di aleyara store 🌸", "kode order: " + code, ""];
-  if(name) lines.push("nama: " + name);
+  lines.push("nama / username X: " + name);
+  lines.push("nomor WhatsApp: " + phone);
+  lines.push("merk device: " + device);
+  lines.push("lokasi: " + location);
   items.forEach(function(it){
     lines.push("• " + it.product + " (" + it.group + " · " + it.label + ") x" + it.qty + " — " + rp(it.price * it.qty));
   });
   lines.push("", "total: " + rp(total));
-  if(note) lines.push("catatan: " + note);
+  if(note) lines.push("catatan khusus: " + note);
   lines.push("", "stoknya ready kak? QRIS-nya kirim di sini setelah stok dikonfirmasi yaa 🍎");
   var href = waLink(lines.join("\n"));
   var payload = {
     code: code,
     buyer_name: name || null,
     buyer_phone: phone || null,
-    note: note || null,
+    note: "Merk device: " + device + " | Lokasi: " + location +
+      (note ? " | Catatan khusus: " + note : ""),
     items: items,
     total: total,
     status: "Belum bayar"
@@ -3978,6 +4424,7 @@ $("checkoutBtn").addEventListener("click", function(){
     : Promise.resolve();
   save.then(function(){
     cart = {};
+    ["buyerName","buyerPhone","buyerDevice","buyerLocation","buyerNote"].forEach(function(id){ $(id).value = ""; });
     renderCart();
     btn.textContent = label;
     checkoutBusy = false;
@@ -4370,6 +4817,9 @@ document.addEventListener("click", function(e){
 
 /* pengaturan */
 function fillSettingsForm(){
+  $("setWaMain").value = "0" + waMain().slice(2);
+  $("setWaSecond").value = "0" + waSecond().slice(2);
+  $("setTestiUrl").value = testiUrl();
   $("setWordingOpen").value = settings.wording_open;
   $("setWordingClose").value = settings.wording_close;
   $("setRules").value = settings.rules;
@@ -4377,7 +4827,17 @@ function fillSettingsForm(){
 }
 $("setSave").addEventListener("click", function(){
   if(!adminSession) return;
+  var waMainIn = waIntl($("setWaMain").value, "");
+  var waSecondIn = waIntl($("setWaSecond").value, "");
+  var testiIn = $("setTestiUrl").value.trim();
+  if(testiIn && !/^https?:\/\//i.test(testiIn)) testiIn = "https://" + testiIn;
+  if(!waMainIn){ showMsg("adminPanelMsg", "nomor WhatsApp utama belum bener kak, contoh 083124096392", false); return; }
+  if(!waSecondIn){ showMsg("adminPanelMsg", "nomor WhatsApp kedua belum bener kak, contoh 081226054879", false); return; }
+  if(!/^https?:\/\/[^\s.]+\.[^\s]+$/.test(testiIn)){ showMsg("adminPanelMsg", "link testimoninya belum bener kak, contoh https://bit.ly/testibycustku", false); return; }
   var rows = [
+    { key:"wa_main", value:waMainIn },
+    { key:"wa_second", value:waSecondIn },
+    { key:"testi_url", value:testiIn },
     { key:"wording_open", value:$("setWordingOpen").value.trim() },
     { key:"wording_close", value:$("setWordingClose").value.trim() },
     { key:"rules", value:$("setRules").value.trim() },
@@ -4389,7 +4849,8 @@ $("setSave").addEventListener("click", function(){
   }).then(function(){
     rows.forEach(function(r){ settings[r.key] = r.value; });
     renderOpenStatus();
-    showMsg("adminPanelMsg", "pengaturan tersimpan, home langsung berubah 🍎", true);
+    fillSettingsForm();
+    showMsg("adminPanelMsg", "pengaturan tersimpan, WA utama/kedua + link testi langsung berubah 🍎", true);
   }).catch(function(e){ showMsg("adminPanelMsg", "gagal simpan: " + e.message, false); });
 });
 $("changePassBtn").addEventListener("click", function(){
@@ -4410,7 +4871,7 @@ $("changePassBtn").addEventListener("click", function(){
 
 /* ---------- klaim garansi + lacak status ----------
    Klaim tersimpan online (tabel warranty_claims lewat RPC
-   claim_submit, lihat data:application/octet-stream;base64,LS0gPT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09Ci0tIGFsZXlhcmEgc3RvcmUg4oCUIHVwZGF0ZSBrbGFpbSBnYXJhbnNpIG9ubGluZQotLSBDYXJhIHBha2FpOiBTdXBhYmFzZSBwcm9qZWN0IGFsZXlhcmEtc3RvcmUgPiBTUUwgRWRpdG9yID4KLS0gcGFzdGUgc2VtdWEgaXNpIGZpbGUgaW5pID4gUnVuLiBTZWthbGkgYWphLCBhbWFuIGRpdWxhbmcuCi0tIFNldGVsYWggUnVuOiBrbGFpbSBkYXJpIGZvcm0gYnV5ZXIgdGVyc2ltcGFuIG9ubGluZSwgdGFtcGlsCi0tIGRpIG1lbnUgYWRtaW4gZ2FyYW5zaSwgc3RhdHVzIGJpc2EgZGl1YmFoIGFkbWluCi0tIChkaXRlcmltYSAvIGRpcHJvc2VzIC8gc2VsZXNhaSksIGRhbiBidXllciBiaXNhIGxhY2FrIHN0YXR1cwotLSBwYWthaSBrb2RlIGtsYWltL29yZGVyICsgbm9tb3IgV0EgeWFuZyBzYW1hIHdha3R1IGtsYWltLgotLSBEYXRhIGthdGFsb2csIHJla2FwYW4sIGRhbiBsb3lhbHR5IHRpZGFrIGJlcnViYWguCi0tID09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PQoKY3JlYXRlIGV4dGVuc2lvbiBpZiBub3QgZXhpc3RzIHBnY3J5cHRvOwoKY3JlYXRlIHRhYmxlIGlmIG5vdCBleGlzdHMgcHVibGljLndhcnJhbnR5X2NsYWltcyAoCiAgaWQgdXVpZCBwcmltYXJ5IGtleSBkZWZhdWx0IGdlbl9yYW5kb21fdXVpZCgpLAogIGNsYWltX2NvZGUgdGV4dCBub3QgbnVsbCB1bmlxdWUsCiAgb3JkZXJfY29kZSB0ZXh0IG5vdCBudWxsLAogIHByb2R1Y3QgdGV4dCBub3QgbnVsbCwKICBhY2NvdW50IHRleHQgbm90IG51bGwsCiAgZGVzY3JpcHRpb24gdGV4dCBub3QgbnVsbCwKICBwaG9uZSB0ZXh0IG5vdCBudWxsLAogIHN0YXR1cyB0ZXh0IG5vdCBudWxsIGRlZmF1bHQgJ2RpdGVyaW1hJwogICAgY2hlY2sgKHN0YXR1cyBpbiAoJ2RpdGVyaW1hJywnZGlwcm9zZXMnLCdzZWxlc2FpJykpLAogIGNyZWF0ZWRfYXQgdGltZXN0YW1wdHogbm90IG51bGwgZGVmYXVsdCBub3coKSwKICB1cGRhdGVkX2F0IHRpbWVzdGFtcHR6IG5vdCBudWxsIGRlZmF1bHQgbm93KCkKKTsKCmFsdGVyIHRhYmxlIHB1YmxpYy53YXJyYW50eV9jbGFpbXMgZW5hYmxlIHJvdyBsZXZlbCBzZWN1cml0eTsKCmdyYW50IHNlbGVjdCwgdXBkYXRlLCBkZWxldGUgb24gcHVibGljLndhcnJhbnR5X2NsYWltcyB0byBhdXRoZW50aWNhdGVkOwoKZHJvcCBwb2xpY3kgaWYgZXhpc3RzICJjbGFpbXMgYWRtaW4gYWxsIiBvbiBwdWJsaWMud2FycmFudHlfY2xhaW1zOwpjcmVhdGUgcG9saWN5ICJjbGFpbXMgYWRtaW4gYWxsIiBvbiBwdWJsaWMud2FycmFudHlfY2xhaW1zCiAgZm9yIGFsbCB0byBhdXRoZW50aWNhdGVkIHVzaW5nICh0cnVlKSB3aXRoIGNoZWNrICh0cnVlKTsKCi0tIGJ1eWVyIGtpcmltIGtsYWltIGxld2F0IFJQQyBzYWphICh0aWRhayBiaXNhIGJhY2EgdGFiZWwgbGFuZ3N1bmcpLgotLSBGb3JtIHdlYiB0aWRhayBwZXJuYWggbWVtaW50YSBwYXNzd29yZCBha3VuLCBoYW55YSBlbWFpbC91c2VybmFtZS4KY3JlYXRlIG9yIHJlcGxhY2UgZnVuY3Rpb24gcHVibGljLmNsYWltX3N1Ym1pdCgKICBwX2NsYWltX2NvZGUgdGV4dCwgcF9vcmRlcl9jb2RlIHRleHQsIHBfcHJvZHVjdCB0ZXh0LAogIHBfYWNjb3VudCB0ZXh0LCBwX2Rlc2NyaXB0aW9uIHRleHQsIHBfcGhvbmUgdGV4dCkKcmV0dXJucyB0YWJsZSAoY2xhaW1fY29kZSB0ZXh0LCBzdGF0dXMgdGV4dCkKbGFuZ3VhZ2UgcGxwZ3NxbCBzZWN1cml0eSBkZWZpbmVyIHNldCBzZWFyY2hfcGF0aCA9IHB1YmxpYyBhcyAkJAojdmFyaWFibGVfY29uZmxpY3QgdXNlX2NvbHVtbgpiZWdpbgogIGlmIGxlbmd0aCh0cmltKGNvYWxlc2NlKHBfY2xhaW1fY29kZSwnJykpKSA8IDYKICAgICBvciBsZW5ndGgodHJpbShjb2FsZXNjZShwX29yZGVyX2NvZGUsJycpKSkgPCAzCiAgICAgb3IgbGVuZ3RoKHRyaW0oY29hbGVzY2UocF9wcm9kdWN0LCcnKSkpIDwgMQogICAgIG9yIGxlbmd0aCh0cmltKGNvYWxlc2NlKHBfYWNjb3VudCwnJykpKSA8IDEKICAgICBvciBsZW5ndGgodHJpbShjb2FsZXNjZShwX2Rlc2NyaXB0aW9uLCcnKSkpIDwgMQogICAgIG9yIGxlbmd0aChyZWdleHBfcmVwbGFjZShjb2FsZXNjZShwX3Bob25lLCcnKSwgJ1xEJywgJycsICdnJykpIDwgOSB0aGVuCiAgICByYWlzZSBleGNlcHRpb24gJ2RhdGEga2xhaW0gYmVsdW0gbGVuZ2thcCc7CiAgZW5kIGlmOwogIGluc2VydCBpbnRvIHB1YmxpYy53YXJyYW50eV9jbGFpbXMKICAgIChjbGFpbV9jb2RlLCBvcmRlcl9jb2RlLCBwcm9kdWN0LCBhY2NvdW50LCBkZXNjcmlwdGlvbiwgcGhvbmUpCiAgdmFsdWVzCiAgICAodXBwZXIodHJpbShwX2NsYWltX2NvZGUpKSwgdXBwZXIodHJpbShwX29yZGVyX2NvZGUpKSwgdHJpbShwX3Byb2R1Y3QpLAogICAgIHRyaW0ocF9hY2NvdW50KSwgdHJpbShwX2Rlc2NyaXB0aW9uKSwgdHJpbShwX3Bob25lKSkKICBvbiBjb25mbGljdCAoY2xhaW1fY29kZSkgZG8gbm90aGluZzsKICByZXR1cm4gcXVlcnkKICAgIHNlbGVjdCBjLmNsYWltX2NvZGUsIGMuc3RhdHVzCiAgICBmcm9tIHB1YmxpYy53YXJyYW50eV9jbGFpbXMgYwogICAgd2hlcmUgYy5jbGFpbV9jb2RlID0gdXBwZXIodHJpbShwX2NsYWltX2NvZGUpKTsKZW5kICQkOwoKLS0gbGFjYWsgc3RhdHVzOiB3YWppYiBrb2RlICsgbm9tb3IgV0EgeWFuZyBzYW1hIGRlbmdhbiB3YWt0dSBrbGFpbS4KLS0gS29kZSBiZW5hciB0YXBpIFdBIHNhbGFoID0gdGlkYWsga2V0ZW11IChoYXNpbCBrb3NvbmcpLgpjcmVhdGUgb3IgcmVwbGFjZSBmdW5jdGlvbiBwdWJsaWMuY2xhaW1fdHJhY2socF9jb2RlIHRleHQsIHBfcGhvbmUgdGV4dCkKcmV0dXJucyB0YWJsZSAoY2xhaW1fY29kZSB0ZXh0LCBvcmRlcl9jb2RlIHRleHQsIHByb2R1Y3QgdGV4dCwKICAgICAgICAgICAgICAgc3RhdHVzIHRleHQsIGNyZWF0ZWRfYXQgdGltZXN0YW1wdHopCmxhbmd1YWdlIHNxbCBzZWN1cml0eSBkZWZpbmVyIHNldCBzZWFyY2hfcGF0aCA9IHB1YmxpYyBhcyAkJAogIHNlbGVjdCBjLmNsYWltX2NvZGUsIGMub3JkZXJfY29kZSwgYy5wcm9kdWN0LCBjLnN0YXR1cywgYy5jcmVhdGVkX2F0CiAgZnJvbSBwdWJsaWMud2FycmFudHlfY2xhaW1zIGMKICB3aGVyZSAoYy5jbGFpbV9jb2RlID0gdXBwZXIodHJpbShwX2NvZGUpKQogICAgICAgICBvciBjLm9yZGVyX2NvZGUgPSB1cHBlcih0cmltKHBfY29kZSkpKQogICAgYW5kIGMucGhvbmUgPSB0cmltKHBfcGhvbmUpCiAgb3JkZXIgYnkgYy5jcmVhdGVkX2F0IGRlc2MKICBsaW1pdCAxOwokJDsKCnJldm9rZSBhbGwgb24gZnVuY3Rpb24gcHVibGljLmNsYWltX3N1Ym1pdCh0ZXh0LCB0ZXh0LCB0ZXh0LCB0ZXh0LCB0ZXh0LCB0ZXh0KSBmcm9tIHB1YmxpYzsKcmV2b2tlIGFsbCBvbiBmdW5jdGlvbiBwdWJsaWMuY2xhaW1fdHJhY2sodGV4dCwgdGV4dCkgZnJvbSBwdWJsaWM7CmdyYW50IGV4ZWN1dGUgb24gZnVuY3Rpb24gcHVibGljLmNsYWltX3N1Ym1pdCh0ZXh0LCB0ZXh0LCB0ZXh0LCB0ZXh0LCB0ZXh0LCB0ZXh0KSB0byBhbm9uLCBhdXRoZW50aWNhdGVkOwpncmFudCBleGVjdXRlIG9uIGZ1bmN0aW9uIHB1YmxpYy5jbGFpbV90cmFjayh0ZXh0LCB0ZXh0KSB0byBhbm9uLCBhdXRoZW50aWNhdGVkOwoKLS0gc2VsZXNhaS4gUmVmcmVzaCB3ZWIsIGxvZ2luIGFkbWluLCBjZWsgbWVudSBnYXJhbnNpLgo=) dan
+   claim_submit, lihat assets/supabase-update-garansi.sql) dan
    tampil di menu admin garansi. Draft WhatsApp tetap disiapkan
    biar buyer bisa lampirkan screenshot kendalanya. Lacak status
    wajib kode + nomor WA yang sama dengan waktu klaim.

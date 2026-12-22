@@ -6,7 +6,7 @@
    Request ke Supabase / WhatsApp / CDN tidak disentuh sama sekali,
    jadi harga dari admin selalu fresh. Naikkan versi CACHE tiap
    upload zip baru. */
-var CACHE = "aleyara-store-v2";
+var CACHE = "aleyara-store-v3";
 var PRECACHE = ["./icon-192.png", "./icon-512.png", "./manifest.webmanifest"];
 self.addEventListener("install", function(e){
   e.waitUntil(
