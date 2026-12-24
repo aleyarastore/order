@@ -1264,6 +1264,7 @@ section.view.active .sec-title .ic{animation:icon-pop .6s .08s cubic-bezier(.34,
           <button class="chip" data-ofilter="Dibayar">dibayar</button>
           <button class="chip" data-ofilter="Batal">batal</button>
         </div>
+        <p class="small" style="margin:0 2px 10px">data tes / order yang nggak jadi bisa dihapus pakai tombol <b>hapus</b> di tiap rekapan. Hapusnya permanen ya, dan stamp loyalty / kuota voucher yang sudah kepakai nggak ikut balik.</p>
         <div id="orderList"></div>
       </div>
 
@@ -5357,6 +5358,7 @@ function renderOrders(){
     actions += '<button class="btn btn-soft btn-sm" data-order-receipt="' + o.id + '">struk</button>';
     if(o.status === "Dibayar" && o.buyer_phone)
       actions += '<a class="btn btn-wa btn-sm" target="_blank" rel="noopener" href="' + reminderWaHref(o) + '">ingatkan expired</a>';
+    actions += '<button class="btn btn-pink btn-sm" data-order-del="' + o.id + '" aria-label="Hapus rekapan ' + esc(o.code) + '">hapus</button>';
     var expiryForm = o.status === "Dibayar"
       ? '<div class="date-row"><input type="date" data-expiry-date="' + o.id +
         '" value="' + dateInputValue(o.expires_at) + '" aria-label="Tanggal expired order ' + esc(o.code) + '">' +
@@ -5431,6 +5433,43 @@ document.addEventListener("click", function(e){
     showMsg("adminPanelMsg", "order " + (order ? order.code : "") + " jadi " + status + ".", true);
   }).then(loadOrders)
     .catch(function(err){ showMsg("adminPanelMsg", "gagal update: " + err.message, false); b.disabled = false; });
+});
+/* hapus rekapan: konfirmasi 2x tap (tap pertama = yakin?, tap kedua = hapus permanen) */
+document.addEventListener("click", function(e){
+  var del = e.target.closest("[data-order-del]");
+  if(!del || !adminSession || del.disabled) return;
+  var order = allOrders.filter(function(o){ return String(o.id) === del.getAttribute("data-order-del"); })[0];
+  if(!order) return;
+  if(del.getAttribute("data-armed") !== "1"){
+    /* cuma satu tombol yang boleh dalam keadaan yakin, biar nggak salah tap */
+    document.querySelectorAll("[data-order-del][data-armed]").forEach(function(x){
+      x.removeAttribute("data-armed"); x.textContent = "hapus";
+    });
+    del.setAttribute("data-armed", "1");
+    del.textContent = "yakin hapus " + order.code + " (" + order.status + ")? tap lagi";
+    setTimeout(function(){
+      if(del.disabled) return;
+      del.removeAttribute("data-armed"); del.textContent = "hapus";
+    }, 4000);
+    return;
+  }
+  del.disabled = true;
+  del.textContent = "menghapus…";
+  sbFetch("/rest/v1/orders?id=eq." + encodeURIComponent(order.id), { method:"DELETE", prefer:"return=minimal" })
+    .then(function(){
+      allOrders = allOrders.filter(function(o){ return String(o.id) !== String(order.id); });
+      renderOrders();
+      showMsg("adminPanelMsg", "rekapan " + order.code + " (" + order.status + ") sudah dihapus permanen.", true);
+      toast("rekapan " + order.code + " terhapus");
+      return loadOrders();
+    })
+    .catch(function(err){
+      showMsg("adminPanelMsg", "gagal hapus rekapan " + order.code + ": " + err.message, false);
+      toast("gagal hapus rekapan, coba lagi ya");
+      del.disabled = false;
+      del.removeAttribute("data-armed");
+      del.textContent = "hapus";
+    });
 });
 
 /* katalog admin */
