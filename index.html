@@ -310,6 +310,9 @@ footer button{background:none;border:none;color:var(--ink-soft);font-weight:900;
 .claim-result{display:none;background:var(--grass-soft);border:1.5px dashed var(--grass);border-radius:16px;
   padding:14px 16px;margin-top:14px;font-size:14px;font-weight:700;line-height:1.65;color:var(--grass-deep)}
 .claim-result.show{display:block}
+.field textarea.tpl{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;line-height:1.55}
+.hint.ph code{background:var(--pink-soft);border:1px solid var(--pink-line);border-radius:6px;padding:0 5px;font-size:12px;color:var(--apple-deep);white-space:nowrap}
+.tpl-preview{white-space:pre-wrap;word-break:break-word;background:#e7f6df;border:1.5px solid #b9dfa8;border-radius:14px;padding:12px 14px;margin-top:8px;font-size:13.5px;line-height:1.55;font-weight:600;color:#2f4630}
 .claim-code{font-family:"Fredoka","Nunito",sans-serif;font-size:20px;font-weight:700;letter-spacing:.04em;color:var(--apple-deep)}
 /* QR loyalty member */
 .loy-qr{text-align:center;margin-top:16px}
@@ -1064,6 +1067,8 @@ section.view.active .sec-title .ic{animation:icon-pop .6s .08s cubic-bezier(.34,
         <div class="note-box" style="margin-top:0">🔐 <b>jangan isi password akun</b> di form ini ya kak — cukup email / username akunnya aja, password kakak rahasia kakak sendiri.</div>
         <div class="msg" id="claimMsg"></div>
         <form id="claimForm" novalidate>
+          <div class="field"><label for="claimName">nama / username X (opsional)</label>
+            <input id="claimName" placeholder="mis. @usernameX atau nama kakak" autocomplete="name"></div>
           <div class="field"><label for="claimOrder">kode order *</label>
             <input id="claimOrder" placeholder="mis. ALY-XXXXXX" autocomplete="off">
             <span class="hint">kode order ada di chat WhatsApp waktu kakak checkout</span></div>
@@ -1451,6 +1456,20 @@ section.view.active .sec-title .ic{animation:icon-pop .6s .08s cubic-bezier(.34,
           <div class="field"><label>wording home saat buka</label><textarea id="setWordingOpen" rows="3"></textarea></div>
           <div class="field"><label>wording home saat tutup</label><textarea id="setWordingClose" rows="3"></textarea></div>
           <div class="field"><label>garansi &amp; aturan toko (tampil di menu garansi)</label><textarea id="setRules" rows="6" placeholder="wording garansi &amp; aturan toko dari kakak, tulis di sini ya"></textarea></div>
+          <div class="field"><label>template chat WhatsApp — checkout</label>
+            <textarea id="setTplCheckout" class="tpl" rows="15" spellcheck="false"></textarea>
+            <span class="hint ph">ini format chat yang masuk ke WhatsApp admin waktu buyer checkout. Placeholder di bawah ini otomatis diganti data buyer, tulisannya jangan diubah ya kak:<br>
+            <code>{admin}</code> tujuan Admin Aleya/Viko · <code>{kode}</code> kode order · <code>{nama}</code> nama/username X · <code>{nomor}</code> nomor WA buyer · <code>{device}</code> merk device · <code>{lokasi}</code> lokasi buyer · <code>{pesanan}</code> daftar pesanan per baris · <code>{subtotal}</code> subtotal · <code>{voucher}</code> baris voucher (otomatis hilang kalau buyer nggak pakai voucher) · <code>{kode_voucher}</code> kode vouchernya aja · <code>{potongan}</code> besar potongan · <code>{total}</code> total bayar · <code>{catatan}</code> catatan buyer (barisnya otomatis hilang kalau kosong)<br>
+            <code>{kode}</code>, <code>{pesanan}</code> dan <code>{total}</code> wajib tetap ada. Teks di antara tanda * jadi <b>tebal</b> di WhatsApp. Kosongkan kolom ini lalu simpan kalau mau balik ke template bawaan.</span>
+            <span class="hint">contoh hasil chatnya (data contoh):</span>
+            <div class="tpl-preview" id="tplCheckoutPreview"></div></div>
+          <div class="field"><label>template chat WhatsApp — klaim garansi</label>
+            <textarea id="setTplClaim" class="tpl" rows="13" spellcheck="false"></textarea>
+            <span class="hint ph">ini format chat yang masuk ke WhatsApp admin waktu buyer ajukan klaim garansi. Placeholder-nya jangan diubah tulisannya ya kak:<br>
+            <code>{kode}</code> kode klaim · <code>{kode_order}</code> kode order · <code>{nama}</code> nama/username X (barisnya hilang kalau buyer nggak isi) · <code>{nomor}</code> nomor WA buyer · <code>{produk}</code> nama produk · <code>{email}</code> email/username akun · <code>{kendala}</code> deskripsi kendala · <code>{screenshot}</code> kalimat screenshot (otomatis hilang kalau buyer nggak lampirkan)<br>
+            <code>{kendala}</code> dan salah satu dari <code>{kode}</code> / <code>{kode_order}</code> wajib tetap ada. Kosongkan kolom ini lalu simpan kalau mau balik ke template bawaan.</span>
+            <span class="hint">contoh hasil chatnya (data contoh):</span>
+            <div class="tpl-preview" id="tplClaimPreview"></div></div>
           <div class="field"><label>status kedai</label>
             <select id="setForce">
               <option value="auto">otomatis ikut jam 08.00–23.59 WIB</option>
@@ -1545,7 +1564,45 @@ var DEFAULT_SETTINGS = {
   wa_second: WA_SECOND_DEFAULT,
   admin_name_main: "Admin Aleya",
   admin_name_second: "Admin Viko",
-  testi_url: "https://bit.ly/testibycustku"
+  testi_url: "https://bit.ly/testibycustku",
+  /* template chat WA checkout + klaim, bisa diedit admin di
+     Pengaturan (settings: wa_template_checkout, wa_template_claim).
+     Placeholder {..} diganti data buyer waktu chat disiapkan. */
+  wa_template_checkout: [
+    "halo kak {admin} 🌸 aku mau order di aleyara store yaa",
+    "",
+    "*Kode order:* {kode}",
+    "*Checkout ke:* {admin}",
+    "",
+    "*Nama / username X:* {nama}",
+    "*Nomor WhatsApp:* {nomor}",
+    "*Merk device:* {device}",
+    "*Lokasi:* {lokasi}",
+    "",
+    "*Pesanan:*",
+    "{pesanan}",
+    "",
+    "*Subtotal:* {subtotal}",
+    "*{voucher}*",
+    "*Total bayar:* {total}",
+    "*Catatan khusus:* {catatan}",
+    "",
+    "stoknya ready kak? QRIS-nya kirim di sini setelah stok dikonfirmasi yaa 🍎 makasih kak 🌸"
+  ].join("\n"),
+  wa_template_claim: [
+    "halo kak, aku mau klaim garansi di aleyara store 🌸",
+    "",
+    "*Kode klaim:* {kode}",
+    "*Kode order:* {kode_order}",
+    "*Nama / username X:* {nama}",
+    "*Nomor WhatsApp:* {nomor}",
+    "*Produk:* {produk}",
+    "*Email / username akun:* {email}",
+    "*Kendala:* {kendala}",
+    "{screenshot}",
+    "",
+    "mohon dibantu cek ya kak, ditunggu kabarnya. makasih banyak 🍎"
+  ].join("\n")
 };
 var settings = Object.assign({}, DEFAULT_SETTINGS);
 
@@ -4476,6 +4533,62 @@ function cleanWording(t, fallback){
   if(/[\u{13000}-\u{1342F}\u10A0-\u10FF\u17E0-\u17E9⸝�]|ð|â€|Ã[\u0080-\u00BF]/u.test(t)) return fallback;
   return t || fallback;
 }
+/* ---------- template chat WhatsApp (checkout + klaim) ----------
+   Admin bisa edit formatnya di Pengaturan; placeholder {..}
+   diganti data buyer di sini. Baris yang placeholder opsionalnya
+   kosong (voucher/catatan/nama klaim/screenshot) otomatis hilang,
+   jadi chat buyer nggak pernah ada baris label kosong. Template
+   yang placeholder wajibnya hilang/rusak diganti template bawaan,
+   biar isi pesanan/kendala buyer nggak pernah ikut hilang. */
+function waTpl(tpl, fallback, required, anyOf){
+  tpl = String(tpl || "").trim();
+  if(!tpl) return fallback;
+  for(var i = 0; i < required.length; i++){
+    if(tpl.indexOf("{" + required[i] + "}") === -1) return fallback;
+  }
+  if(anyOf && anyOf.length){
+    var ada = anyOf.some(function(k){ return tpl.indexOf("{" + k + "}") !== -1; });
+    if(!ada) return fallback;
+  }
+  return tpl;
+}
+function fillWaTemplate(tpl, values, optional){
+  return tpl.split("\n").map(function(line){
+    var drop = false;
+    var out = line.replace(/\{([a-z_]+)\}/g, function(m, k){
+      if(!(k in values)) return m; /* placeholder asing dibiarkan, kelihatan di contoh admin */
+      var v = String(values[k] == null ? "" : values[k]);
+      if(!v && optional && optional.indexOf(k) !== -1) drop = true;
+      return v;
+    });
+    return drop ? null : out;
+  }).filter(function(l){ return l !== null; })
+    .join("\n").replace(/\n{3,}/g, "\n\n").trim();
+}
+function checkoutWaText(d, tplOverride){
+  var tpl = waTpl(tplOverride != null ? tplOverride : settings.wa_template_checkout,
+    DEFAULT_SETTINGS.wa_template_checkout, ["kode", "pesanan", "total"]);
+  return fillWaTemplate(tpl, {
+    admin: d.admin, kode: d.code, nama: d.name, nomor: d.phone,
+    device: d.device, lokasi: d.location, pesanan: d.itemsText,
+    subtotal: rp(d.subtotal),
+    voucher: d.voucherCode && d.discount > 0
+      ? "Voucher " + d.voucherCode + ": \u2212" + rp(d.discount) : "",
+    kode_voucher: d.voucherCode || "",
+    potongan: d.voucherCode && d.discount > 0 ? "\u2212" + rp(d.discount) : "",
+    total: rp(d.total), catatan: d.note || ""
+  }, ["voucher", "kode_voucher", "potongan", "catatan"]);
+}
+function claimWaText(d, tplOverride){
+  var tpl = waTpl(tplOverride != null ? tplOverride : settings.wa_template_claim,
+    DEFAULT_SETTINGS.wa_template_claim, ["kendala"], ["kode", "kode_order"]);
+  return fillWaTemplate(tpl, {
+    kode: d.code, kode_order: d.order, nama: d.name || "", nomor: d.phone,
+    produk: d.product, email: d.account || "", kendala: d.desc,
+    screenshot: d.screenshot
+      ? "screenshot kendalanya aku lampirkan di chat ini ya kak 📸" : ""
+  }, ["nama", "email", "screenshot"]);
+}
 function renderOpenStatus(){
   var open = isOpen();
   $("openBadge").classList.toggle("closed", !open);
@@ -4817,6 +4930,10 @@ function loadSettings(){
       settings.wording_close = cleanWording(settings.wording_close, DEFAULT_SETTINGS.wording_close);
       settings.rules = String(settings.rules || "").trim()
         ? cleanWording(settings.rules, DEFAULT_SETTINGS.rules) : "";
+      settings.wa_template_checkout = waTpl(cleanWording(settings.wa_template_checkout, ""),
+        DEFAULT_SETTINGS.wa_template_checkout, ["kode", "pesanan", "total"]);
+      settings.wa_template_claim = waTpl(cleanWording(settings.wa_template_claim, ""),
+        DEFAULT_SETTINGS.wa_template_claim, ["kendala"], ["kode", "kode_order"]);
       renderOpenStatus();
     })
     .catch(function(){});
@@ -4926,21 +5043,14 @@ $("checkoutBtn").addEventListener("click", function(){
   var total = cartPayTotal();
   var voucherCode = appliedVoucher ? appliedVoucher.code : null;
   var tujuan = adminName(selectedAdmin);
-  var lines = ["halo kak, aku mau order di aleyara store 🌸", "kode order: " + code,
-    "checkout ke: " + tujuan, ""];
-  lines.push("nama / username X: " + name);
-  lines.push("nomor WhatsApp: " + phone);
-  lines.push("merk device: " + device);
-  lines.push("lokasi: " + location);
-  items.forEach(function(it){
-    lines.push("• " + it.product + " (" + it.group + " · " + it.label + ") x" + it.qty + " — " + rp(it.price * it.qty));
-  });
-  lines.push("", "subtotal: " + rp(subtotal));
-  if(voucherCode && discount > 0) lines.push("voucher " + voucherCode + ": −" + rp(discount));
-  lines.push("total bayar: " + rp(total));
-  if(note) lines.push("catatan khusus: " + note);
-  lines.push("", "stoknya ready kak? QRIS-nya kirim di sini setelah stok dikonfirmasi yaa 🍎");
-  var href = waLinkAdmin(selectedAdmin, lines.join("\n"));
+  var itemsText = items.map(function(it){
+    return "• " + it.product + " (" + it.group + " · " + it.label + ") x" + it.qty + " — " + rp(it.price * it.qty);
+  }).join("\n");
+  var href = waLinkAdmin(selectedAdmin, checkoutWaText({
+    admin: tujuan, code: code, name: name, phone: phone, device: device,
+    location: location, itemsText: itemsText, subtotal: subtotal,
+    voucherCode: voucherCode, discount: discount, total: total, note: note
+  }));
   var noteText = "Merk device: " + device + " | Lokasi: " + location +
     " | Checkout ke: " + tujuan +
     (voucherCode ? " | Voucher: " + voucherCode + " (−" + rp(discount) + ")" : "") +
@@ -5712,8 +5822,33 @@ function fillSettingsForm(){
   $("setWordingClose").value = cleanWording(settings.wording_close, DEFAULT_SETTINGS.wording_close);
   $("setRules").value = String(settings.rules || "").trim()
     ? cleanWording(settings.rules, DEFAULT_SETTINGS.rules) : "";
+  $("setTplCheckout").value = waTpl(cleanWording(settings.wa_template_checkout, ""),
+    DEFAULT_SETTINGS.wa_template_checkout, ["kode", "pesanan", "total"]);
+  $("setTplClaim").value = waTpl(cleanWording(settings.wa_template_claim, ""),
+    DEFAULT_SETTINGS.wa_template_claim, ["kendala"], ["kode", "kode_order"]);
   $("setForce").value = settings.force_status;
+  updateTplPreviews();
 }
+/* contoh hasil template pakai data contoh, biar admin bisa cek
+   placeholder-nya nggak rusak sebelum disimpan */
+function updateTplPreviews(){
+  if(!$("tplCheckoutPreview") || !$("tplClaimPreview")) return;
+  $("tplCheckoutPreview").textContent = checkoutWaText({
+    admin: adminName("main"), code: "ALY-ABC123", name: "@buyercontoh",
+    phone: "081234567890", device: "Samsung", location: "Jakarta Selatan",
+    itemsText: "• Netflix (Sharing · 1 bulan) x1 — Rp40.000\n• Spotify (Sharing · 1 bulan) x1 — Rp25.000",
+    subtotal: 65000, voucherCode: "ALY-DISC-CONTOH", discount: 5000,
+    total: 60000, note: "email pribadi: buyer@email.com"
+  }, $("setTplCheckout").value);
+  $("tplClaimPreview").textContent = claimWaText({
+    code: "ALY-CLM-ABC123", order: "ALY-ABC123", name: "@buyercontoh",
+    phone: "081234567890", product: "Netflix", account: "buyer@email.com",
+    desc: "tiba-tiba logout dan nggak bisa login lagi kak", screenshot: true
+  }, $("setTplClaim").value);
+}
+["setTplCheckout", "setTplClaim"].forEach(function(id){
+  $(id).addEventListener("input", updateTplPreviews);
+});
 $("setSave").addEventListener("click", function(){
   if(!adminSession) return;
   var waMainIn = waIntl($("setWaMain").value, "");
@@ -5723,6 +5858,17 @@ $("setSave").addEventListener("click", function(){
   if(!waMainIn){ showMsg("adminPanelMsg", "nomor WhatsApp utama belum bener kak, contoh 083124096392", false); return; }
   if(!waSecondIn){ showMsg("adminPanelMsg", "nomor WhatsApp kedua belum bener kak, contoh 081226054879", false); return; }
   if(!/^https?:\/\/[^\s.]+\.[^\s]+$/.test(testiIn)){ showMsg("adminPanelMsg", "link testimoninya belum bener kak, contoh https://bit.ly/testibycustku", false); return; }
+  var tplCheckoutIn = $("setTplCheckout").value.trim();
+  var tplClaimIn = $("setTplClaim").value.trim();
+  if(tplCheckoutIn && ["{kode}", "{pesanan}", "{total}"].some(function(k){ return tplCheckoutIn.indexOf(k) === -1; })){
+    showMsg("adminPanelMsg", "template checkout-nya kurang placeholder {kode} / {pesanan} / {total} kak, jangan dihapus ya biar isi pesanan buyer tetap masuk. Pengaturan belum disimpan.", false);
+    $("setTplCheckout").focus(); return;
+  }
+  if(tplClaimIn && (tplClaimIn.indexOf("{kendala}") === -1 ||
+      (tplClaimIn.indexOf("{kode}") === -1 && tplClaimIn.indexOf("{kode_order}") === -1))){
+    showMsg("adminPanelMsg", "template klaimnya kurang placeholder {kendala} dan {kode} / {kode_order} kak, jangan dihapus ya biar kendala buyer tetap masuk. Pengaturan belum disimpan.", false);
+    $("setTplClaim").focus(); return;
+  }
   var rows = [
     { key:"admin_name_main", value:$("setAdminMain").value.trim() || "Admin Aleya" },
     { key:"admin_name_second", value:$("setAdminSecond").value.trim() || "Admin Viko" },
@@ -5733,6 +5879,8 @@ $("setSave").addEventListener("click", function(){
     { key:"wording_close", value:cleanWording($("setWordingClose").value.trim(), DEFAULT_SETTINGS.wording_close) },
     { key:"rules", value:$("setRules").value.trim()
         ? cleanWording($("setRules").value.trim(), DEFAULT_SETTINGS.rules) : "" },
+    { key:"wa_template_checkout", value:cleanWording(tplCheckoutIn, DEFAULT_SETTINGS.wa_template_checkout) },
+    { key:"wa_template_claim", value:cleanWording(tplClaimIn, DEFAULT_SETTINGS.wa_template_claim) },
     { key:"force_status", value:$("setForce").value }
   ];
   sbFetch("/rest/v1/settings", {
@@ -5742,7 +5890,7 @@ $("setSave").addEventListener("click", function(){
     rows.forEach(function(r){ settings[r.key] = r.value; });
     renderOpenStatus();
     fillSettingsForm();
-    showMsg("adminPanelMsg", "pengaturan tersimpan, nama + WA Admin Aleya/Viko dan link testi langsung berubah 🍎", true);
+    showMsg("adminPanelMsg", "pengaturan tersimpan, nama + WA Admin Aleya/Viko, link testi, dan template chat checkout/klaim langsung berubah 🍎", true);
   }).catch(function(e){ showMsg("adminPanelMsg", "gagal simpan: " + e.message, false); });
 });
 $("changePassBtn").addEventListener("click", function(){
@@ -5836,18 +5984,10 @@ $("claimForm").addEventListener("submit", function(e){
   var win = null;
   try{ win = window.open("about:blank", "_blank"); }catch(err){}
   var code = genClaimCode();
-  var lines = [
-    "halo kak, aku mau klaim garansi di aleyara store 🌸",
-    "kode klaim: " + code,
-    "kode order: " + order,
-    "produk: " + product,
-    "email/username akun: " + account,
-    "nomor WA aku: " + phone,
-    "kendala: " + desc
-  ];
-  if(claimShotFile) lines.push("screenshot kendalanya aku lampirkan di chat ini ya kak");
-  lines.push("", "mohon dibantu sampai selesai ya kak, makasih 🍎");
-  var href = waLink(lines.join("\n"));
+  var href = waLink(claimWaText({
+    code: code, order: order, name: $("claimName").value.trim(), phone: phone,
+    product: product, account: account, desc: desc, screenshot: !!claimShotFile
+  }));
   var save = SB_READY
     ? sbFetch("/rest/v1/rpc/claim_submit", { method:"POST", timeout:8000, body:{
         p_claim_code: code, p_order_code: order, p_product: product,
