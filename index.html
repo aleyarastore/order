@@ -61,6 +61,7 @@ img{max-width:100%;display:block}
 .open-badge.closed .dot{background:var(--apple)}
 .wording{margin:14px auto 4px;max-width:520px;font-size:16.5px;line-height:1.65;font-weight:700;color:#5b4238}
 .hero-actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:14px}
+.hero-actions .btn-wa{flex:1 1 148px;padding:12px 10px;white-space:nowrap}
 .x-accounts{margin-top:10px}
 .x-row{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin:0 -8px}
 .x-pill{display:inline-flex;align-items:center;gap:5px;background:#fff;border:2px solid var(--pink-line);
@@ -818,6 +819,7 @@ section.view.active .sec-title .ic{animation:icon-pop .6s .08s cubic-bezier(.34,
         <div class="hero-actions">
           <button class="btn btn-apple" data-goto="katalog"><svg class="ic" aria-hidden="true"><use href="#ic-basket"/></svg> lihat katalog</button>
           <button class="btn btn-soft" data-goto="testi"><svg class="ic" aria-hidden="true"><use href="#ic-chat"/></svg> testimoni</button>
+          <a class="btn btn-wa" data-wa-main target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#ic-chat"/></svg> Chat Admin 1</a>
           <a class="btn btn-wa" data-wa-second target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#ic-chat"/></svg> Chat Admin 2</a>
         </div>
         <div class="x-accounts" role="group" aria-label="Akun X aleyara">
@@ -1446,12 +1448,14 @@ section.view.active .sec-title .ic{animation:icon-pop .6s .08s cubic-bezier(.34,
 
       <div data-apane="pengaturan" style="display:none">
         <div class="card">
-          <div class="field"><label>nama admin utama (pilihan checkout)</label><input id="setAdminMain" placeholder="Admin Aleya" autocomplete="off"></div>
-          <div class="field"><label>WhatsApp admin utama</label><input id="setWaMain" placeholder="083124096392" inputmode="tel" autocomplete="off">
-            <span class="hint">buyer yang pilih admin utama checkout-nya masuk ke nomor ini</span></div>
-          <div class="field"><label>nama admin kedua (pilihan checkout)</label><input id="setAdminSecond" placeholder="Admin Viko" autocomplete="off"></div>
-          <div class="field"><label>WhatsApp admin kedua</label><input id="setWaSecond" placeholder="081226054879" inputmode="tel" autocomplete="off">
-            <span class="hint">buyer yang pilih admin kedua checkout-nya masuk ke nomor ini. Kalau nama/nomornya kebalik, tukar aja di sini ya kak</span></div>
+          <h3 style="margin:0 0 4px;font-family:Fredoka,Nunito,sans-serif">chat admin 1 &amp; admin 2</h3>
+          <p class="small" style="margin:0 0 14px">nama + nomor di bawah ini yang tampil di tombol <b>Chat Admin</b> di home, tombol tanya admin di katalog/garansi, dan pilihan admin waktu checkout. Mau ganti nomor admin kapan aja, edit di sini lalu simpan pengaturan, langsung berubah 🌸</p>
+          <div class="field"><label>nama admin 1 (utama)</label><input id="setAdminMain" placeholder="Admin Aleya" autocomplete="off"></div>
+          <div class="field"><label>WhatsApp admin 1</label><input id="setWaMain" placeholder="083124096392" inputmode="tel" autocomplete="off">
+            <span class="hint">tombol Chat admin 1 di home + checkout ke admin 1 masuknya ke nomor ini</span></div>
+          <div class="field"><label>nama admin 2</label><input id="setAdminSecond" placeholder="Admin Viko" autocomplete="off"></div>
+          <div class="field"><label>WhatsApp admin 2</label><input id="setWaSecond" placeholder="081226054879" inputmode="tel" autocomplete="off">
+            <span class="hint">tombol Chat admin 2 di home + checkout ke admin 2 masuknya ke nomor ini. Kalau nama/nomornya kebalik, tukar aja di sini ya kak</span></div>
           <div class="field"><label>link testimoni</label><input id="setTestiUrl" placeholder="https://bit.ly/testibycustku" inputmode="url" autocomplete="off"></div>
           <div class="field"><label>wording home saat buka</label><textarea id="setWordingOpen" rows="3"></textarea></div>
           <div class="field"><label>wording home saat tutup</label><textarea id="setWordingClose" rows="3"></textarea></div>
@@ -4369,6 +4373,10 @@ function applyContactSettings(){
   var testiArchiveInput = $("testiArchiveUrl");
   if(testiArchiveInput && document.activeElement !== testiArchiveInput) testiArchiveInput.value = testiUrl();
   if($("testiArchiveOpen")) $("testiArchiveOpen").href = testiUrl();
+  document.querySelectorAll("[data-wa-main]").forEach(function(a){
+    a.href = waLink("halo kak, aku mau tanya-tanya dulu soal app premium di aleyara store yaa 🌸");
+    a.innerHTML = '<svg class="ic" aria-hidden="true"><use href="#ic-chat"/></svg> Chat ' + esc(adminName("main"));
+  });
   document.querySelectorAll("[data-wa-second]").forEach(function(a){
     a.href = waLinkSecond("halo kak, aku mau tanya-tanya dulu soal app premium di aleyara store yaa 🌸");
     a.innerHTML = '<svg class="ic" aria-hidden="true"><use href="#ic-chat"/></svg> Chat ' + esc(adminName("second"));
@@ -4376,8 +4384,10 @@ function applyContactSettings(){
   document.querySelectorAll("[data-admin-main-name]").forEach(function(el){ el.textContent = adminName("main"); });
   document.querySelectorAll("[data-admin-second-name]").forEach(function(el){ el.textContent = adminName("second"); });
   if($("checkoutBtnLabel")) $("checkoutBtnLabel").textContent = "checkout ke " + adminName(selectedAdmin);
-  if($("waAskBtn")) $("waAskBtn").href = waLink("halo kak, aku mau tanya stok app premium di aleyara store yaa 🌸");
-  if($("waGaransiBtn")) $("waGaransiBtn").href = waLink("halo kak, aku mau tanya info garansi & aturan order di aleyara store yaa 🌸");
+  if($("waAskBtn")){ $("waAskBtn").href = waLink("halo kak, aku mau tanya stok app premium di aleyara store yaa 🌸");
+    $("waAskBtn").textContent = "tanya " + adminName("main") + " di WhatsApp"; }
+  if($("waGaransiBtn")){ $("waGaransiBtn").href = waLink("halo kak, aku mau tanya info garansi & aturan order di aleyara store yaa 🌸");
+    $("waGaransiBtn").textContent = "tanya garansi ke " + adminName("main"); }
 }
 var toastTimer = null;
 function toast(text){
@@ -5890,7 +5900,7 @@ $("setSave").addEventListener("click", function(){
     rows.forEach(function(r){ settings[r.key] = r.value; });
     renderOpenStatus();
     fillSettingsForm();
-    showMsg("adminPanelMsg", "pengaturan tersimpan, nama + WA Admin Aleya/Viko, link testi, dan template chat checkout/klaim langsung berubah 🍎", true);
+    showMsg("adminPanelMsg", "pengaturan tersimpan, nama + WA admin 1 & 2 langsung berubah di tombol Chat Admin home + checkout, link testi dan template chat juga 🍎", true);
   }).catch(function(e){ showMsg("adminPanelMsg", "gagal simpan: " + e.message, false); });
 });
 $("changePassBtn").addEventListener("click", function(){
